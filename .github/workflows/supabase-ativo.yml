@@ -1,0 +1,61 @@
+# Manter o Supabase do Minha Grade ativo
+# Arquivo: .github/workflows/supabase-ativo.yml (repositório minhagrade)
+#
+# O que faz, duas vezes por semana (segunda e quinta, 08:17 de Brasília):
+#  1) Faz uma consulta só de leitura no banco (oferta_get). Isso conta como uso, e o Supabase
+#     não pausa o projeto, porque o plano gratuito pausa depois de 1 semana sem atividade no banco.
+#     Se o banco não responder, a tarefa falha e o GitHub manda um e-mail avisando:
+#     aí é só abrir supabase.com/dashboard e retomar o projeto (Restore/Resume).
+#  2) Se o repositório estiver há 45 dias ou mais sem nenhum commit, grava a data num arquivinho
+#     (.github/ultima-verificacao.txt). Sem isso, o GitHub desligaria esta tarefa depois de 60 dias
+#     sem atividade no repositório.
+# Também dá para rodar na hora: aba Actions → "Manter o Supabase ativo" → Run workflow.
+# A chave abaixo é a chave pública (publishable) que o app já usa; não é segredo.
+
+name: Manter o Supabase ativo
+
+on:
+  schedule:
+    - cron: '17 11 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  consultar-banco:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta de leitura no banco
+        env:
+          URL: https://bvioylvuatbswlxjzcdd.supabase.co/rest/v1/rpc/oferta_get
+          KEY: sb_publishable_OGqFyophMBCr4Xqwh5evIA_gRQvGVgw
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o resposta.json -w '%{http_code}' -X POST "$URL" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+            echo "Tentativa $i: HTTP $code"
+            if [ "$code" = "200" ]; then echo "Supabase ativo."; exit 0; fi
+            sleep 30
+          done
+          echo "::error::O Supabase não respondeu. Ele pode estar pausado: abra supabase.com/dashboard e retome o projeto."
+          exit 1
+
+  manter-tarefa-ligada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit automático só se o repositório estiver parado há 45 dias
+        run: |
+          ultimo=$(git log -1 --format=%ct)
+          dias=$(( ( $(date +%s) - ultimo ) / 86400 ))
+          echo "Último commit há $dias dias."
+          if [ "$dias" -ge 45 ]; then
+            mkdir -p .github
+            date -u +"%Y-%m-%d %H:%M UTC" > .github/ultima-verificacao.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/ultima-verificacao.txt
+            git commit -m "Manter tarefas agendadas ativas"
+            git push
+          fi
