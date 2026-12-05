@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidade · Minha Grade ESA</title>
+<meta name="description" content="Como o app Minha Grade ESA trata seus dados: tudo fica no celular, o vínculo com o orientador é opcional e criptografado.">
+<meta name="theme-color" content="#083d52">
+<style>
+/* VOICE: documento claro e direto, na voz do app
+   IDEA: a mesma faixa d'água do app, como capa de um documento
+   PICTURE: cena de recursos hídricos no topo
+   COLOUR and TYPE: água profunda #083d52, água tratada #7fe6da; Barlow + Barlow Semi Condensed (hospedadas aqui)
+   LAYOUT: coluna única de leitura (até 68ch), tabela rolável no celular */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Semi Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-sc-700.woff2) format('woff2')}
+:root{color-scheme:light dark;--deep:light-dark(#083d52,#062b3a);--bg:light-dark(#edf4f4,#061920);--card:light-dark(#ffffff,#0c2630);--ink:light-dark(#0a2a33,#e2eff0);--mute:light-dark(#46616a,#9fb8bd);--line:light-dark(#d7e4e6,#1b3c47);--link:light-dark(#0b6e8a,#7fe6da);--acc:#7fe6da}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.band{position:relative;background:var(--deep);color:#fff;padding:calc(env(safe-area-inset-top) + 24px) 16px 0;overflow:hidden}
+.band .in,main{max-width:68ch;margin:0 auto}
+.band p{margin:0;font-size:15px;opacity:.85;font-weight:600;letter-spacing:.2px}
+h1{margin:6px 0 0;font:700 clamp(32px,8vw,44px)/1.05 'Barlow Semi Condensed',sans-serif;letter-spacing:-.3px;text-wrap:balance}
+.scw{margin:12px -16px -2px;max-width:none}
+.wave{display:block;width:100%;height:18px;margin-top:-1px;background:var(--deep)}.wave path{fill:var(--bg)}
+main{padding:8px 16px calc(48px + env(safe-area-inset-bottom))}
+h2{font:700 24px/1.15 'Barlow Semi Condensed',sans-serif;margin:36px 0 8px;text-wrap:balance}
+p,li{max-width:68ch}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
+b{font-weight:600}
+.pv-meta{color:var(--mute);font-size:15px;margin-top:16px}
+.pv-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 20px 8px;margin:16px 0 8px}
+.pv-box h2{margin-top:16px}
+.pv-scroll{overflow-x:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:700 15px 'Barlow Semi Condensed',sans-serif;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+@media(max-width:600px){table.stack{min-width:0}.stack thead{display:none}.stack tr{display:grid;gap:2px;padding:12px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{border:0;padding:0}.stack td::before{content:attr(data-l);display:block;font:700 13px/1.4 'Barlow Semi Condensed',sans-serif;color:var(--mute);margin-top:6px}.stack td:first-child{font-weight:600}.stack td:first-child::before{display:none}}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+
+.scn{display:block;width:100%;height:auto;overflow:visible}
+.scn *{transition:opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1), fill .9s ease}
+.scn .lvl{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.scn .arv{transform-box:fill-box;transform-origin:50% 100%}
+.scn .liq{transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){
+ .scn .wv{animation:scWv 3.2s linear infinite}
+ .scn .st.on .bub{animation:scBub 2.4s ease-in infinite}
+ .scn .sway{animation:scSway 4.5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:34px 46px}
+ .scn .drip{animation:scDrip 3.6s ease-in infinite}
+}
+.scn .bub{opacity:0}.scn .rain{opacity:.8}
+.scn path{stroke-linecap:round;stroke-linejoin:round}
+@keyframes scWv{to{transform:translateX(40px)}}
+@keyframes scBub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-44px);opacity:0}}
+@keyframes scSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes scDrip{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(18px);opacity:1}80%,100%{transform:translateY(20px);opacity:0}}
+
+</style></head><body>
+<header class="band"><div class="in"><p>Minha Grade ESA · Orientador</p><h1>Política de privacidade</h1></div>
+<div class="scw" id="scn"></div></header>
+<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11 C60 1 110 19 170 10 S280 1 340 10 S392 15 400 11 V20 H0Z"/></svg>
+<main>
+<p class="pv-meta">Versão 1.1 · em vigor desde 5 de dezembro de 2026 · vale para o app <b>Minha Grade ESA</b> (do aluno, Android e iPhone) e para o app <b>Minha Grade · Orientador</b>.</p>
+
+<div class="pv-box">
+<h2>Em resumo</h2>
+<ul>
+<li><b>Não há conta nem login.</b> Tudo o que você registra fica guardado no seu celular.</li>
+<li><b>Os PDFs do SIGAA são lidos no próprio aparelho.</b> O arquivo não é guardado nem enviado, e dados como CPF e RG são descartados na leitura.</li>
+<li><b>O vínculo com o orientador é opcional</b> e criptografado de ponta a ponta: o servidor guarda só texto embaralhado, que ele não consegue ler.</li>
+<li><b>O app confere uma vez por dia se saiu versão nova.</b> Essa consulta não leva nada sobre você.</li>
+<li><b>Sem anúncios, sem rastreamento, sem venda de dados.</b></li>
+</ul>
+</div>
+
+<h2>1. Quem é o responsável</h2>
+<p>O Minha Grade é um projeto independente de <b>Henrique Afonso Silva do Livramento</b>, estudante de Engenharia Sanitária e Ambiental da Universidade Federal do Oeste da Bahia (UFOB). Ele é o responsável (controlador) pelos dados tratados no vínculo com o orientador.</p>
+<p>O app <b>não é um serviço oficial da UFOB</b> e não tem acesso ao SIGAA: ele só lê os arquivos que você mesmo escolhe importar.</p>
+<p>Contato para qualquer assunto de privacidade: <b>suporte.minhagrade@gmail.com</b>.</p>
+
+<h2>2. Quais dados o app usa e onde eles ficam</h2>
+<div class="pv-scroll"><table class="stack">
+<thead><tr><th>Dado</th><th>Onde fica</th><th>Quem acessa</th></tr></thead>
+<tbody>
+<tr><td data-l="Dado">Disciplinas cursadas, resultados, tentativas, trancamentos, notas, faltas e IRA</td><td data-l="Onde fica">No seu celular</td><td data-l="Quem acessa">Só você</td></tr>
+<tr><td data-l="Dado">Plano de estudos, grade horária, prazos e lembretes</td><td data-l="Onde fica">No seu celular</td><td data-l="Quem acessa">Só você</td></tr>
+<tr><td data-l="Dado">Horas de ACC, extensão e optativas, com os certificados (PDF ou foto)</td><td data-l="Onde fica">No seu celular; no Android, também uma cópia em Download/MinhaGrade/Certificados</td><td data-l="Quem acessa">Só você</td></tr>
+<tr><td data-l="Dado">Nome que você digita (para o PDF do plano e para o orientador)</td><td data-l="Onde fica">No seu celular</td><td data-l="Quem acessa">Só você, e o orientador se houver vínculo</td></tr>
+<tr><td data-l="Dado">Backup automático (Android, se ligado em Ajustes)</td><td data-l="Onde fica">Na pasta Download/MinhaGrade/Backup do celular</td><td data-l="Quem acessa">Só você</td></tr>
+<tr><td data-l="Dado">Backup manual (.zip ou texto) e PDF do plano</td><td data-l="Onde fica">Onde você decidir salvar ou compartilhar</td><td data-l="Quem acessa">Quem você escolher</td></tr>
+<tr><td data-l="Dado">Tabela de turmas da oferta, se você tocar em Compartilhar</td><td data-l="Onde fica">Servidor da Supabase em São Paulo, sem criptografia, porque é para a turma ler</td><td data-l="Quem acessa">Quem usa o app</td></tr>
+<tr><td data-l="Dado">Resumo enviado ao orientador (só com vínculo)</td><td data-l="Onde fica">Servidor da Supabase em São Paulo, criptografado</td><td data-l="Quem acessa">Só o orientador vinculado</td></tr>
+</tbody></table></div>
+
+<h2>3. Arquivos do SIGAA</h2>
+<p>Ao importar o histórico, o calendário acadêmico, a oferta de turmas ou o atestado de matrícula, o app lê o PDF <b>dentro do seu celular</b> e guarda só o que precisa: códigos das disciplinas, situações, notas, períodos e horários.</p>
+<p>O arquivo em si não é guardado nem enviado a lugar nenhum. Dados pessoais que aparecem nesses documentos, como CPF, RG, filiação e matrícula, são descartados durante a leitura.</p>
+
+<h2>4. Vínculo com o orientador (opcional)</h2>
+<p><b>O que é enviado:</b> um resumo da sua situação no curso, com disciplinas e situações, tentativas, notas e IRA, horas de ACC, extensão e optativas, o plano de estudos, a grade horária do semestre e o nome que você digitou. Certificados e arquivos não são enviados.</p>
+<p><b>Como:</b> o resumo é criptografado no seu celular antes de sair dele (ECDH P-256 e AES-GCM de 256 bits). A chave fica apenas no seu aparelho e no do orientador. O servidor recebe e guarda só o texto cifrado e não tem como lê-lo, nem o responsável pelo app.</p>
+<p><b>Onde:</b> no banco de dados da Supabase, contratado pelo responsável, na região de São Paulo (Brasil). A Supabase atua como operadora: guarda os dados cifrados e não os usa para outra finalidade.</p>
+<p><b>Por quanto tempo:</b></p>
+<ul>
+<li>enquanto o vínculo existir, o resumo é atualizado sempre que você muda algo no app;</li>
+<li>ao tocar em <b>Desvincular</b>, o conteúdo é apagado na hora, e o registro vazio é removido em até 30 dias;</li>
+<li>pedidos de vínculo deixados na caixa do orientador são apagados após 90 dias;</li>
+<li>um resumo que não é atualizado há mais de 400 dias (por exemplo, app desinstalado sem desvincular) é apagado automaticamente.</li>
+</ul>
+<p><b>Base legal:</b> o seu consentimento (art. 7º, I, da LGPD), dado quando você mesmo cola o convite e toca em Vincular. Você pode retirá-lo a qualquer momento, desvinculando.</p>
+
+<h2>5. App do orientador</h2>
+<p>O app do orientador guarda no celular do professor os resumos dos alunos vinculados e os planos que ele envia. No servidor existe apenas um identificador aleatório e o resumo criptográfico (hash) de uma senha gerada pelo app. O nome do orientador viaja dentro do link do convite e não fica guardado no servidor.</p>
+<p>O plano sugerido pelo orientador chega ao aluno pelo mesmo caminho criptografado.</p>
+
+<h2>6. Comparar com colegas</h2>
+<p>O código para comparar com colegas é gerado no seu celular e contém só seu primeiro nome e, para obrigatórias e optativas, quais você já passou, está cursando, planeja cursar ou marcou como interesse. Ele não passa por nenhum servidor: só chega a alguém se você mesmo copiar e enviar.</p>
+
+<h2>7. Oferta compartilhada</h2>
+<p>Depois de importar o PDF da consulta de turmas do SIGAA, você pode tocar em <b>Compartilhar com a turma</b>. Só nesse caso, o app envia a tabela de turmas das disciplinas do curso: código e nome da disciplina, número da turma, horário, docentes, sala e vagas, como a própria universidade publica na consulta. Turmas digitadas à mão e as do atestado de matrícula nunca são enviadas, e nada identifica quem compartilhou.</p>
+<p>Os colegas que abrem a Grade horária recebem essa tabela, por centro, escolhendo a versão confirmada por mais envios iguais. As ofertas ficam guardadas por até 1 ano; de cada centro e período, só os 60 envios mais recentes são mantidos.</p>
+
+<h2>8. Aviso de versão nova</h2>
+<p>No máximo uma vez a cada 20 horas, e só com internet, o app baixa do GitHub Pages um arquivo pequeno (versao.json) com o número da versão mais recente e as novidades. A consulta não envia nenhum dado seu; o GitHub recebe só os dados técnicos de qualquer acesso, como endereço IP e tipo de navegador (veja a seção 10).</p>
+
+<h2>9. Permissões do Android</h2>
+<ul>
+<li><b>Internet:</b> usada apenas para o vínculo com o orientador, para a oferta compartilhada e para conferir se há versão nova.</li>
+<li><b>Notificações:</b> para os lembretes de prazos que você cadastra.</li>
+<li><b>Iniciar com o aparelho:</b> para reagendar esses lembretes depois que o celular reinicia.</li>
+<li><b>Armazenamento:</b> para salvar cópias dos certificados e o backup automático na pasta Download/MinhaGrade, em versões antigas do Android.</li>
+</ul>
+<p>A câmera só abre quando você escolhe fotografar um certificado; a foto fica no app.</p>
+
+<h2>10. Hospedagem e download</h2>
+<p>A versão para iPhone e os arquivos de instalação ficam hospedados no GitHub Pages (GitHub, Inc., Estados Unidos). Ao abrir ou baixar o app, o GitHub recebe dados técnicos da conexão, como endereço IP e tipo de navegador, conforme a política de privacidade dele. Depois de instalado, o app funciona sem internet; ele só volta ao GitHub para a consulta de versão nova descrita na seção 8.</p>
+
+<h2>11. O que o app não faz</h2>
+<ul>
+<li>Não tem anúncios, ferramentas de análise de uso nem rastreadores de terceiros.</li>
+<li>Não vende, aluga nem compartilha seus dados com ninguém além do orientador que você vincular. A oferta compartilhada não contém dados seus.</li>
+<li>Não acessa sua localização, seus contatos nem outros arquivos do celular.</li>
+</ul>
+
+<h2>12. Seus direitos</h2>
+<p>Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018, art. 18), você pode pedir: confirmação de que há tratamento; acesso aos dados; correção; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; eliminação dos dados tratados com seu consentimento; informação sobre com quem eles são compartilhados; e revogação do consentimento.</p>
+<p>A maior parte você faz sozinho, no próprio app:</p>
+<ul>
+<li><b>ver e corrigir</b>: tudo fica visível e editável nas telas do app;</li>
+<li><b>levar seus dados</b>: Ajustes → Backup gera um arquivo com tudo;</li>
+<li><b>retirar o consentimento e apagar a cópia do servidor</b>: Ajustes → Orientador acadêmico → Desvincular;</li>
+<li><b>apagar tudo do celular</b>: Ajustes → Backup → Apagar tudo, ou desinstalar o app (no iPhone, remover o app da tela de início e apagar os dados do site em Ajustes do Safari).</li>
+</ul>
+<p>Para qualquer outro pedido, escreva para <b>suporte.minhagrade@gmail.com</b>. A resposta vem em até 15 dias. Como não existe conta, o e-mail sozinho não identifica seus dados no servidor; se for preciso, vamos pedir que você envie, pelo app, as informações necessárias para localizar o registro cifrado.</p>
+<p>Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD), em gov.br/anpd.</p>
+
+<h2>13. Segurança e limites</h2>
+<p>O servidor só aceita leituras e gravações feitas por funções que conferem a chave de cada registro, e o conteúdo é sempre cifrado. Ainda assim, nenhum sistema é totalmente imune a falhas. Se houver um incidente de segurança que possa trazer risco a você, ele será comunicado nesta página e nas versões seguintes do app, e à ANPD, como a lei exige.</p>
+<p>Como os dados ficam no seu celular, quem tiver acesso a ele desbloqueado consegue ver o app. Se você desinstalar o app ou perder o aparelho sem ter feito backup, os dados se perdem.</p>
+
+<h2>14. Menores de idade</h2>
+<p>O app é feito para estudantes de graduação. Se você tem menos de 18 anos, use o vínculo com o orientador com conhecimento do seu responsável.</p>
+
+<h2>15. Mudanças nesta política</h2>
+<p>Se esta política mudar, a nova versão terá data e número atualizados aqui, e o app vai avisar na próxima vez que você abri-lo. Mudanças que ampliem o uso dos seus dados só valem para o vínculo depois de um novo consentimento.</p>
+
+<h2>16. Contato</h2>
+<p>Henrique Afonso Silva do Livramento · <b>suporte.minhagrade@gmail.com</b></p>
+
+<p class="foot">Engenharia Sanitária e Ambiental · UFOB · Barreiras, Bahia</p>
+</main>
+<script>{
+/* ---------- cenas dos temas: cada uma mostra o avanço no curso (p de 0 a 1) ----------
+   agua: reservatório enchendo atrás da barragem, régua linimétrica e chuva
+   amb:  recuperação de área degradada no Cerrado (buriti na vereda, mudas virando árvores, ipês)
+   san:  ETE em linha: gradeamento, decantador primário, aeração, decantador secundário, desinfecção;
+         as etapas entram em operação e a água vai clareando até chegar limpa ao rio
+   solo: perfil O/A/B/C com infiltrômetro de anel duplo; a frente de molhamento desce com o avanço
+   viewBox 360×130, desenhadas sobre a faixa escura (--deep). */
+const SC_W = 360, SC_H = 130;
+const scR = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const sf = v => (+v).toFixed(1);
+const scClamp = v => Math.max(0, Math.min(1, v));
+const scMix = (a, b, t) => { const A = a.match(/\w\w/g).map(h=>parseInt(h,16)), B = b.match(/\w\w/g).map(h=>parseInt(h,16)); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join(''); };
+
+const SCENES = {
+ agua: {
+  build(){
+   // margem do vale até a barragem; o ar acima do terreno recorta a água
+   const vale = 'M0 30 C30 36 62 94 112 108 L232 113 L256 114';
+   const drops = [0,1,2,3,4].map(i=>`<line class="rain" style="animation-delay:${i*.23}s" x1="${26+i*7}" y1="22" x2="${24+i*7}" y2="28"/>`).join('');
+   let ticks = ''; for (let i=0;i<=10;i++){ const y = 112 - i*7.2; ticks += `<rect x="${i%5?203:201}" y="${sf(y-.6)}" width="${i%5?3:5}" height="1.2"/>`; }
+   return `<defs><clipPath id="scAr"><path d="${vale} L256 0 L0 0Z"/></clipPath>
+     <linearGradient id="scAg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa6c4"/><stop offset="1" stop-color="#0b5f7a"/></linearGradient></defs>
+    <path d="M0 50 C40 40 84 50 126 42 S206 52 246 42 S324 50 360 40 V130 H0Z" fill="rgba(255,255,255,.05)"/>
+    <path d="M0 74 C50 60 96 70 150 58 S240 66 300 56 S344 60 360 58 V130 H0Z" fill="rgba(255,255,255,.035)"/>
+    <g class="cloud" transform="translate(70 0)"><path d="M18 20a7 7 0 0 1 6-9 9 9 0 0 1 17-1 6 6 0 0 1 4 10z" fill="rgba(255,255,255,.55)"/><path d="M24 12a9 9 0 0 1 15-1" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/><g stroke="#9fe3ff" stroke-width="1.2" stroke-linecap="round">${drops}</g></g>
+    <g clip-path="url(#scAr)"><g class="lvl"><rect x="0" y="0" width="256" height="140" fill="url(#scAg)" opacity=".85"/>
+      <path class="wv" d="M-40 0 q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#7fe6da" stroke-width="1.6"/>
+      <g transform="translate(110 18)"><path class="fish" d="M0 0c4-3 9-3 13 0-4 3-9 3-13 0zm13 0 4-3v6z" fill="rgba(191,245,238,.75)"/></g></g></g>
+    <path d="${vale} L300 117 C322 113 340 111 360 110 V130 H0Z" fill="#05212c"/>
+    <path d="${vale}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+    <rect x="300" y="111" width="60" height="5" fill="#2aa6c4" opacity=".8"/>
+    <g><path d="M14 31 V16" stroke="#9aa8ad" stroke-width="1.6"/><path d="M9 6 H19 L18 16 H10Z" fill="#e6ecee"/><path d="M8 6 H20" stroke="#ffffff" stroke-width="1.6"/><rect x="11" y="10" width="6" height="2" fill="#7fe6da"/></g>
+    <g><rect x="230" y="38" width="9" height="76" fill="#b7c3c7"/><rect x="230" y="38" width="9" height="3" fill="#e6ecee"/><path d="M232 52h5M232 70h5M232 88h5" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M239 36 H254" stroke="#cdd6d9" stroke-width="2"/></g>
+    <g class="jet"><path d="M296 106 q8 1 10 8" fill="none" stroke="#7fe6da" stroke-width="2.4" stroke-linecap="round"/></g>
+    <path d="M254 30 H268 L304 118 H254Z" fill="#cdd6d9"/><path d="M254 30 H268 L270 36 H254Z" fill="#f2f6f7"/><path d="M256 30v-4M261 30v-4M266 30v-4M255 26.5h12" stroke="#e6ecee" stroke-width="1"/>
+    <path d="M268 30 L304 118" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+    <g stroke="rgba(0,0,0,.13)" stroke-width="1"><path d="M254 52 H277M254 74 H286M254 96 H295"/></g>
+    <rect x="252" y="104" width="10" height="5" rx="1" fill="#7b878c"/>
+    <g><rect x="200" y="38" width="9" height="76" fill="#f4f4f5"/><g fill="#18181b">${ticks}</g><rect x="199" y="36" width="11" height="3" rx="1" fill="#ff5b3a"/></g>`;
+  },
+  set(root, p){
+   const y = 112 - 76*p, L = root.querySelector('.lvl');
+   L.style.transform = `translateY(${sf(y)}px)`;
+   root.querySelector('.fish').style.opacity = p > .25 ? 1 : 0;
+   root.querySelector('.jet').style.opacity = p > .6 ? 1 : 0;
+  }
+ },
+ amb: {
+  build(){
+   const R = scR(21);
+   const solo = 'M0 104 C70 96 150 101 230 98 S320 95 360 99 V130 H0Z';
+   const fronds = [-150,-120,-90,-60,-30,-170,-10].map(a=>{ const r = a*Math.PI/180, x2 = 34+Math.cos(r)*17, y2 = 44+Math.sin(r)*13+8; return `<path d="M34 44 Q${sf(34+Math.cos(r)*9)} ${sf(44+Math.sin(r)*9-3)} ${sf(x2)} ${sf(y2)}" />`; }).join('');
+   const tipos = ['cer','ipe','cer','pq','cer','ipe','pq','cer','cer'];
+   let mudas = '';
+   tipos.forEach((t, i) => {
+    const x = 84 + i*31 + R()*6, gy = 101 - Math.sin(x*.012)*2;
+    const cop = t==='ipe' ? '#f2c94c' : t==='pq' ? '#3f8a3a' : ['#5fae4a','#6fbf55','#4f9d3a'][i%3];
+    const tronco = t==='cer' ? `M0 0 C-2 -8 3 -12 0 -20 C-2 -24 2 -28 1 -32` : `M0 0 L0 -30`;
+    mudas += `<g class="tree" data-i="${i}" transform="translate(${sf(x)} ${sf(gy)})">
+      <g class="muda"><path d="M0 0V-7" stroke="#c9a46a" stroke-width="1.4"/><path d="M0 -6c-4-1-5-4-4-6 3 0 4 3 4 6zm0 -1c3-2 6-2 7 0-2 2-5 2-7 0z" fill="#8fd46a"/></g>
+      <g class="arv"><path d="${tronco}" fill="none" stroke="#6b4a2e" stroke-width="2.6" stroke-linecap="round"/>
+       <circle cx="-7" cy="-31" r="9" fill="${cop}"/><circle cx="7" cy="-33" r="9.5" fill="${cop}"/><circle cx="0" cy="-41" r="9" fill="${cop}"/>
+       <circle cx="-3" cy="-36" r="4" fill="rgba(255,255,255,.18)"/></g></g>`;
+   });
+   let racha = ''; for (let i=0;i<7;i++){ const x = 200+R()*150, y = 104+R()*14; racha += `<path d="M${sf(x)} ${sf(y)}l4 3 -2 3 5 2"/>`; }
+   let capim = ''; for (let i=0;i<40;i++){ const x = 60+i*7.5+R()*4, y = 100 - Math.sin(x*.012)*2; capim += `<path class="cp" data-t="${sf(i/40)}" d="M${sf(x)} ${sf(y+2)}l-2 -6m2 6 1 -7m-1 7 3 -5"/>`; }
+   return `<circle cx="318" cy="24" r="11" fill="#f6e27a" opacity=".9"/><circle cx="318" cy="24" r="17" fill="none" stroke="#f6e27a" stroke-opacity=".25" stroke-width="3"/>
+    <path d="M0 84 L34 82 L50 66 L138 64 L156 78 L214 76 L232 60 L326 58 L344 72 L360 72 V130 H0Z" fill="rgba(255,255,255,.05)"/><path d="M50 66 L138 64 M232 60 L326 58" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+    <path d="M34 104 C33 84 35 64 34 44" stroke="#7a5a3a" stroke-width="3" fill="none"/><path d="M33 98h3M33 90h3M33 82h3M34 74h3M34 66h3M34 58h3" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+    <g class="sway"><g fill="none" stroke="#8fd46a" stroke-width="2.2" stroke-linecap="round">${fronds}</g><circle cx="31" cy="49" r="2" fill="#c98a3a"/><circle cx="36" cy="50" r="2" fill="#c98a3a"/></g>
+    <path d="${solo}" fill="#0b2214"/><path d="M0 104 C70 96 150 101 230 98 S320 95 360 99" fill="none" stroke="rgba(255,255,255,.18)"/>
+    <ellipse cx="30" cy="104" rx="28" ry="4.5" fill="#2aa6c4" opacity=".8"/><path d="M8 103 q10 -2 18 0" stroke="#7fe6da" stroke-width="1" fill="none" opacity=".7"/>
+    <g class="racha" fill="none" stroke="rgba(214,170,110,.45)" stroke-width="1">${racha}</g>
+    <g fill="none" stroke="#b6e36b" stroke-width="1" stroke-linecap="round" opacity=".7">${capim}</g>
+    <g><path d="M70 102 V84" stroke="#8a6a44" stroke-width="2"/><rect x="58" y="74" width="26" height="11" rx="1.5" fill="#efe3c2"/><text x="71" y="82.4" text-anchor="middle" font-family="'Barlow Semi Condensed',sans-serif" font-weight="700" font-size="7.5" fill="#24583a">APP</text></g>
+    ${mudas}
+    <g class="seri" transform="translate(326 98)"><path d="M0 0 L-2 -12 M2 0 L1 -12" stroke="#e8d6ae" stroke-width="1.2"/><path d="M-6 -14 C-6 -20 4 -21 6 -15 C5 -11 -3 -10 -6 -14Z" fill="#d9c6a0"/><path d="M4 -16 C6 -22 6 -26 8 -28" stroke="#d9c6a0" stroke-width="2" fill="none"/><circle cx="8.5" cy="-28.5" r="2" fill="#d9c6a0"/><path d="M10 -28.5 l4 1" stroke="#e05a3a" stroke-width="1.4"/><path d="M8 -30 l-1 -4 M9 -30 l1 -4" stroke="#d9c6a0" stroke-width="1"/></g>
+    <g class="birds" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.3" stroke-linecap="round"><path class="b1" d="M150 30q4-4 7 0q3-4 7 0"/><path class="b2" d="M176 22q3-3 5 0q2-3 5 0"/></g>`;
+  },
+  set(root, p){
+   root.querySelectorAll('.tree').forEach(g => {
+    const i = +g.dataset.i, t = (i+.5)/9, s = scClamp((p - t + .11)/.22);
+    g.querySelector('.muda').style.opacity = p >= t - .11 ? 0 : 1;
+    const a = g.querySelector('.arv'); a.style.opacity = s > 0 ? 1 : 0; a.style.transform = `scale(${sf(.25+.75*s)})`;
+   });
+   root.querySelectorAll('.cp').forEach(c => c.style.opacity = p > +c.dataset.t ? 1 : .15);
+   root.querySelector('.racha').style.opacity = sf(1 - p);
+   root.querySelector('.birds').style.opacity = p > .6 ? 1 : 0;
+   root.querySelector('.seri').style.opacity = p > .45 ? 1 : 0;
+  }
+ },
+ san: {
+  build(){
+   const st = [ // x, largura, forma
+    {x:10, w:30, f:'grade'}, {x:54, w:58, f:'cone'}, {x:126, w:80, f:'aer'}, {x:220, w:58, f:'cone'}, {x:292, w:30, f:'cl'} ];
+   const topo = 58, chao = 104;
+   const tank = (s, k) => {
+    const {x, w, f} = s, x2 = x + w;
+    const corpo = f==='cone' ? `M${x} ${topo} V96 L${x+w/2} 114 L${x2} 96 V${topo}` : `M${x} ${topo} V112 H${x2} V${topo}`;
+    let dentro = '';
+    if (f==='grade') for (let i=1;i<6;i++) dentro += `<path d="M${x+i*5} ${topo+6} L${x+i*5-3} 108" stroke="#cfd3e6" stroke-width="1.2"/>`;
+    if (f==='aer'){ for (let i=0;i<5;i++) dentro += `<rect x="${x+8+i*15}" y="106" width="9" height="3" rx="1.5" fill="#cfd3e6"/>`;
+      for (let i=0;i<14;i++) dentro += `<circle class="bub" style="animation-delay:${(i*.37)%2.4}s" cx="${x+10+((i*23)%64)}" cy="104" r="${1.2+(i%3)*.6}" fill="rgba(255,255,255,.75)"/>`; }
+    if (f==='cl') for (let i=0;i<3;i++) dentro += `<path d="M${x+6+i*9} ${i%2?topo+4:topo+14} V${i%2?100:110}" stroke="#cfd3e6" stroke-width="1.4"/>`;
+    if (f==='cone') dentro += `<path class="lodo" d="M${x+w/2-14} 107 L${x+w/2} 114 L${x+w/2+14} 107 Q${x+w/2} 103 ${x+w/2-14} 107Z" fill="#5a4528"/>`;
+    if (f==='cone' && k===3) dentro += `<path class="rasp" d="M${x+w/2} ${topo+2} V100 M${x+6} 96 L${x+w/2} 108 L${x2-6} 96" stroke="#ffc95c" stroke-width="1.4" fill="none"/>`;
+    return `<g class="st" data-k="${k}"><clipPath id="scS${k}"><path d="${corpo}Z"/></clipPath>
+      <path d="${corpo}Z" fill="rgba(0,0,0,.35)"/>
+      <g clip-path="url(#scS${k})"><rect class="liq" x="${x}" y="${topo}" width="${w}" height="60" fill="#8a6f3e"/></g>
+      ${dentro}<path d="${corpo}" fill="none" stroke="#dfe2ef" stroke-width="2.4" stroke-linejoin="round"/></g>`;
+   };
+   const tubo = (x1, x2) => `<path d="M${x1} 66 H${x2}" stroke="#9aa3c4" stroke-width="5"/><circle cx="${(x1+x2)/2}" cy="66" r="3.2" fill="#ffc95c"/>`;
+   let cid = ''; [[0,14,30],[16,10,44],[28,16,24],[46,12,36],[60,18,20],[80,10,30],[92,14,42],[108,12,26],[122,8,34]].forEach(([x,w,h])=>{ cid += `<rect x="${x}" y="${58-h}" width="${w}" height="${h}" fill="rgba(255,255,255,.06)"/>`; for (let j=0;j<h-8;j+=7) cid += `<rect x="${x+3}" y="${58-h+4+j}" width="2" height="2" fill="rgba(255,201,92,.35)"/>`; });
+   return `${cid}<path d="M0 58 H140" stroke="rgba(255,255,255,.08)"/>
+    <rect x="0" y="${chao}" width="360" height="30" fill="#0d1022"/><path d="M0 ${chao} H360" stroke="rgba(255,255,255,.16)"/>
+    <path d="M0 66 H10" stroke="#9aa3c4" stroke-width="5"/>
+    ${tubo(40,54)}${tubo(112,126)}${tubo(206,220)}${tubo(278,292)}
+    ${st.map(tank).join('')}
+    <path d="M322 66 H334 V100" fill="none" stroke="#9aa3c4" stroke-width="5"/>
+    <path class="rio" d="M330 112 Q345 108 360 110 V122 Q345 120 330 122Z" fill="#6b6a5a"/>
+    <path class="sai" d="M334 100 q1 6 0 10" stroke="#7fd0e6" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <g transform="translate(340 116)"><path class="fish sfish" d="M0 0c3-2 7-2 10 0-3 2-7 2-10 0zm10 0 3-2v4z" fill="#bff5ee"/></g>`;
+  },
+  set(root, p){
+   const turva = '8a6f3e', limpa = '7fd0e6';
+   root.querySelectorAll('.st').forEach(g => {
+    const k = +g.dataset.k, a = scClamp(p*5 - k), liq = g.querySelector('.liq');
+    liq.style.transform = `translateY(${sf((1-a)*60)}px)`;
+    liq.setAttribute('fill', scMix(turva, limpa, Math.min(1, (k + a)/5)));
+    g.classList.toggle('on', a >= .5);
+    const lo = g.querySelector('.lodo'); if (lo) lo.style.opacity = a >= .5 ? 1 : 0;
+   });
+   root.querySelector('.rio').setAttribute('fill', p >= .99 ? '#2aa6c4' : scMix('6b6a5a', '4f8796', p));
+   root.querySelector('.sai').style.opacity = p > .9 ? 1 : 0;
+   root.querySelector('.fish').style.opacity = p >= .99 ? 1 : 0;
+  }
+ },
+ solo: {
+  build(){
+   const R = scR(9), sup = 36;
+   const wav = (y, a, ph) => { let d = `M0 ${y}`; for (let x=0;x<=360;x+=12) d += `L${x} ${sf(y+Math.sin(x*.035+ph)*a+Math.sin(x*.11+ph*2)*a*.4)}`; return d+'L360 130L0 130Z'; };
+   const camadas = [[sup,'#2f2116'],[48,'#5a3a22'],[72,'#86562f'],[100,'#b0804c']].map(([y,c],i)=>`<path d="${wav(y, i?3:1, i*1.3)}" fill="${c}"/>`).join('');
+   let ped = ''; for (let i=0;i<46;i++){ const y = 76+R()*52, x = R()*360, big = y>104; ped += `<ellipse cx="${sf(x)}" cy="${sf(y)}" rx="${sf(big?3+R()*5:1.2+R()*2)}" ry="${sf(big?2+R()*3:.9+R()*1.4)}" fill="${big?'#9b8a74':'rgba(40,20,8,.3)'}"/>`; }
+   let raiz = ''; for (let i=0;i<9;i++){ const x = 190+i*18+R()*8; raiz += `<path d="M${sf(x)} ${sup}q${sf(-6+R()*12)} 16 ${sf(-4+R()*8)} ${sf(22+R()*26)}"/>`; }
+   let capim = ''; for (let i=0;i<32;i++){ const x = 168+i*6+R()*3; capim += `<path d="M${sf(x)} ${sup}l-2 -6m2 6 1 -8m-1 8 3 -5"/>`; }
+   const anel = (x1, x2, top, fundo) => `<path d="M${x1} ${top} V${fundo} M${x2} ${top} V${fundo}" stroke="#d9dde2" stroke-width="3" stroke-linecap="round"/>`;
+   return `<defs><clipPath id="scSo"><path d="${wav(sup,1,0)}"/></clipPath></defs>
+    ${camadas}${ped}
+    <g fill="none" stroke="rgba(230,205,160,.5)" stroke-width="1">${raiz}</g>
+    <path class="minh" d="M250 60c6-4 10 4 16 0s10 4 15 0" fill="none" stroke="#d98c8c" stroke-width="2.6" stroke-linecap="round"/>
+    <g clip-path="url(#scSo)"><ellipse class="frente" cx="112" cy="${sup}" rx="30" ry="6" fill="rgba(40,120,200,.30)" stroke="rgba(159,227,255,.85)" stroke-width="1.2" stroke-dasharray="3 3"/></g>
+    <g fill="none" stroke="#8fd46a" stroke-width="1" stroke-linecap="round">${capim}</g>
+    <g>${[10,28,46,64].map(x=>`<path d="M${x} ${sup}V${sup-9}" stroke="#7fae4a" stroke-width="1.2"/><path d="M${x} ${sup-8}c-5-1-6-5-5-7 4 0 5 4 5 7zm0 0c5-1 6-5 5-7-4 0-5 4-5 7zm0-2c-1-4 0-7 2-8 1 3 0 6-2 8z" fill="#8fd46a"/>`).join('')}</g>
+    <g><path d="M292 9 H312" stroke="#c9ced6" stroke-width="3"/><path d="M302 9 V60" stroke="#c9ced6" stroke-width="2.2"/><path d="M298 60 l8 3 -8 3 8 3 -8 3 4 4" fill="none" stroke="#c9ced6" stroke-width="1.8"/></g>
+    <rect x="214" y="80" width="14" height="9" rx="1" fill="none" stroke="#e6eaee" stroke-width="1.6"/>
+    <rect x="98" y="26" width="28" height="10" fill="#9fe3ff" opacity=".75"/><rect x="82" y="30" width="60" height="6" fill="#9fe3ff" opacity=".45"/>
+    ${anel(82, 142, 22, 44)}${anel(98, 126, 16, 46)}
+    <g class="drip"><path d="M112 2c2 4 5 6 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z" fill="#9fe3ff"/></g>
+    <g fill="rgba(255,255,255,.8)" font-family="'Barlow Semi Condensed',sans-serif" font-weight="700" font-size="10"><text x="346" y="46">O</text><text x="346" y="64">A</text><text x="346" y="90">B</text><text x="346" y="118">C</text></g>`;
+  },
+  set(root, p){
+   const f = root.querySelector('.frente');
+   f.setAttribute('rx', sf(30 + 70*p)); f.setAttribute('ry', sf(6 + 86*p));
+  }
+ }
+};
+function sceneSVG(k){ return `<svg class="scn scn-${k}" viewBox="0 0 ${SC_W} ${SC_H}" aria-hidden="true" focusable="false">${SCENES[k].build()}</svg>`; }
+function sceneSet(svg, k, p){ if (svg && SCENES[k]) SCENES[k].set(svg, scClamp(p)); }
+
+const box = document.getElementById('scn'); box.innerHTML = sceneSVG('agua');
+requestAnimationFrame(() => sceneSet(box.querySelector('.scn'), 'agua', .8));
+}</script>
+</body></html>

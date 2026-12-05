@@ -1,0 +1,25 @@
+{
+ "aluno": {
+  "android": "1.9.6",
+  "ios": "2.9.6",
+  "apk": "MinhaGrade.apk",
+  "novidades": [
+   "Regras conferidas com o regulamento atualizado (REG até a Res. CEAA 036/2025): não existe mais limite de tentativas por disciplina.",
+   "Avisos novos do REG: regime de observação do desempenho, limite de 2 trancamentos por disciplina e de 20% da carga trancada.",
+   "O app avisa quando dá para pedir quebra de pré-requisito (Art. 46).",
+   "Horário noturno oficial (19:00 às 22:20) e oferta do CCBS (Microbiologia) na grade horária.",
+   "Oferta compartilhada pela turma e aviso de versão nova.",
+   "Contraste e botões melhorados para facilitar a leitura e o toque."
+  ]
+ },
+ "orientador": {
+  "android": "1.5",
+  "ios": "1.5",
+  "apk": "orientador/MinhaGradeOrientador.apk",
+  "novidades": [
+   "Tentativas sem limite e regime de observação, conforme o regulamento atualizado (REG até a Res. CEAA 036/2025).",
+   "O app avisa quando sair uma versão nova.",
+   "Botões maiores, mais fáceis de tocar."
+  ]
+ }
+}
