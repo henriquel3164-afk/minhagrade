@@ -1,0 +1,32 @@
+{
+ "name": "Minha Grade · Orientador",
+ "short_name": "Orientador",
+ "description": "Acompanhe seus orientandos de Eng. Sanitária e Ambiental (UFOB)",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "lang": "pt-BR",
+ "background_color": "#352a63",
+ "theme_color": "#352a63",
+ "version": "1.5",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
