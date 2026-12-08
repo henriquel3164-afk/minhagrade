@@ -555,7 +555,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.7" : "1.9.7";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.8" : "1.9.8";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -2481,11 +2481,11 @@ function openAcomp(c){
     : `<div class="box ${k.precisa > 7.5 ? 'warn' : 'info'}">Para fechar com 5,0, precisa de média <b>${f1n(k.precisa)}</b> em ${k.faltam.map(a=>esc(a.n||'avaliação')).join(', ')}.${k.feitos.length ? ` Média parcial: ${f1n(k.parcial)}.` : ''}${exT}</div>`;
   $('#shB').innerHTML = `<button class="shx" data-close aria-label="Fechar">×</button><div class="kick">${esc(c)} · ${esc(PER)}</div><h3 id="shT">${esc(n)}</h3>
     <div class="shl" style="margin-top:6px">Notas</div>
-    ${x.av.length ? `<div class="avh"><span>Avaliação</span><span>Peso</span><span>Nota</span><span></span></div>${x.av.map((a,i)=>`<div class="avr"><input class="inp" data-av="${i}|n" value="${esc(a.n||'')}" maxlength="30" aria-label="Nome da avaliação"><input class="inp" data-av="${i}|p" value="${esc(String(a.p??'1').replace('.',','))}" inputmode="decimal" aria-label="Peso"><input class="inp" data-av="${i}|v" value="${a.v==null||a.v===''?'':esc(String(a.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Nota de 0 a 10"><button class="avx" data-avdel="${i}" aria-label="Remover avaliação">×</button></div>`).join('')}<button class="btn add" data-avadd style="margin:8px 0 0">+ Avaliação</button>
+    ${x.av.length ? `<div class="avh"><span>Avaliação</span><span>Peso</span><span>Nota</span><span></span></div>${x.av.map((a,i)=>`<div class="avr"><input class="inp" data-av="${i}|n" value="${esc(a.n||'')}" maxlength="30" aria-label="Nome da avaliação"><input class="inp" data-av="${i}|p" value="${esc(String(a.p??'1').replace('.',','))}" inputmode="decimal" aria-label="Peso"><input class="inp" data-av="${i}|v" value="${a.v==null||a.v===''?'':esc(String(a.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Nota de 0 a 10"><button class="avx" data-avdel="${i}" aria-label="Remover avaliação">×</button></div>`).join('')}<button class="btn add" data-avadd style="margin:8px 0 0">+ Avaliação</button>` : ''}
     <div class="shl">Pontos extras${k.E ? ` <small class="exs">+${f1n(k.E)} na média</small>` : ''}</div>
     ${x.ex.length ? `<div class="exh"><span>Motivo</span><span>Pontos</span><span></span></div>${x.ex.map((e,i)=>`<div class="exr"><input class="inp" data-ex="${i}|n" value="${esc(e.n||'')}" maxlength="30" placeholder="Ex.: lista, seminário" aria-label="Motivo do ponto extra"><input class="inp" data-ex="${i}|v" value="${e.v==null||e.v===''?'':esc(String(e.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Pontos extras"><button class="avx" data-exdel="${i}" aria-label="Remover ponto extra">×</button></div>`).join('')}` : ''}
     <button class="btn add" data-exadd style="margin:${x.ex.length ? '2px' : '0'} 0 0">+ Ponto extra</button>
-    <p class="hint" style="margin:6px 0 0">Somados direto na média${x.ex.length ? '' : ' (parcial e final)'}, até o máximo de 10. Se o professor somou numa prova específica, lance na nota dela.</p>` : ''}
+    <p class="hint" style="margin:6px 0 0">Somados direto na média${x.ex.length ? '' : ' (parcial e final)'}, até o máximo de 10. Se o professor somou numa prova específica, lance na nota dela.</p>
     <div id="acRes" style="margin-top:10px">${res}</div>
     <div class="shl">Faltas</div>
     <div class="fct"><button class="btn" data-fal="-1" aria-label="Tirar uma falta">−</button><div><b id="acF">${k.f}</b><span>de ${k.lim} permitidas</span></div><button class="btn" data-fal="1" aria-label="Somar uma falta">+1</button><button class="btn" data-fal="2" aria-label="Somar duas faltas">+2</button></div>
@@ -2614,7 +2614,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Pontos extras: na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der. Eles entram na média e no quanto falta para o 5,0.", "Avisos informativos agora têm um × para dispensar (disciplina liberada, quebra de pré-requisito, prazos, extensão, ACC, backup e versão nova).", "Os dispensados ficam em \"Ver avisos dispensados\", de onde dá para trazer de volta. Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Pontos extras agora aparecem na ficha da disciplina desde o início, mesmo antes de cadastrar as provas.", "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.", "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).

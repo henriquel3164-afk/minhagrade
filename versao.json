@@ -1,12 +1,12 @@
 {
  "aluno": {
-  "android": "1.9.7",
-  "ios": "2.9.7",
+  "android": "1.9.8",
+  "ios": "2.9.8",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Pontos extras: na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der. Eles entram na média e no quanto falta para o 5,0.",
-   "Avisos informativos agora têm um × para dispensar (disciplina liberada, quebra de pré-requisito, prazos, extensão, ACC, backup e versão nova).",
-   "Os dispensados ficam em \"Ver avisos dispensados\", de onde dá para trazer de volta. Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."
+   "Pontos extras agora aparecem na ficha da disciplina desde o início, mesmo antes de cadastrar as provas.",
+   "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.",
+   "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."
   ]
  },
  "orientador": {
