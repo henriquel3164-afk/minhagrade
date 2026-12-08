@@ -1,5 +1,5 @@
-/* Minha Grade 2.9.8 — service worker: funciona sem internet depois da primeira abertura */
-const CACHE = 'minhagrade-2.9.8';
+/* Minha Grade 2.9.9 — service worker: funciona sem internet depois da primeira abertura */
+const CACHE = 'minhagrade-2.9.9';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'pdf.min.js', 'pdf.worker.min.js',
   'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

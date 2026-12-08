@@ -555,7 +555,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.8" : "1.9.8";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.9" : "1.9.9";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -2614,7 +2614,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Pontos extras agora aparecem na ficha da disciplina desde o início, mesmo antes de cadastrar as provas.", "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.", "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Correção: o APK das versões 1.9.7 e 1.9.8 tinha saído com o app antigo por dentro. Agora os pontos extras e os avisos dispensáveis chegam de verdade no Android.", "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.", "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).

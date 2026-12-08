@@ -1,10 +1,10 @@
 {
  "aluno": {
-  "android": "1.9.8",
-  "ios": "2.9.8",
+  "android": "1.9.9",
+  "ios": "2.9.9",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Pontos extras agora aparecem na ficha da disciplina desde o início, mesmo antes de cadastrar as provas.",
+   "Correção: o APK das versões 1.9.7 e 1.9.8 tinha saído com o app antigo por dentro. Agora os pontos extras e os avisos dispensáveis chegam de verdade no Android.",
    "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.",
    "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."
   ]
