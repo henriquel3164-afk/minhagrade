@@ -1,15 +1,12 @@
 {
  "aluno": {
-  "android": "1.9.6",
-  "ios": "2.9.6",
+  "android": "1.9.7",
+  "ios": "2.9.7",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Regras conferidas com o regulamento atualizado (REG até a Res. CEAA 036/2025): não existe mais limite de tentativas por disciplina.",
-   "Avisos novos do REG: regime de observação do desempenho, limite de 2 trancamentos por disciplina e de 20% da carga trancada.",
-   "O app avisa quando dá para pedir quebra de pré-requisito (Art. 46).",
-   "Horário noturno oficial (19:00 às 22:20) e oferta do CCBS (Microbiologia) na grade horária.",
-   "Oferta compartilhada pela turma e aviso de versão nova.",
-   "Contraste e botões melhorados para facilitar a leitura e o toque."
+   "Pontos extras: na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der. Eles entram na média e no quanto falta para o 5,0.",
+   "Avisos informativos agora têm um × para dispensar (disciplina liberada, quebra de pré-requisito, prazos, extensão, ACC, backup e versão nova).",
+   "Os dispensados ficam em \"Ver avisos dispensados\", de onde dá para trazer de volta. Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."
   ]
  },
  "orientador": {

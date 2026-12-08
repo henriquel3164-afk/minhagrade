@@ -277,6 +277,7 @@ select.inp{appearance:auto}
 .chk label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
 .chk input{flex:none;width:20px;height:20px;accent-color:var(--seaI)}
 .al .ic.dd{font-size:13px;line-height:1}
+.alw{position:relative}.alw .al{padding-right:50px}.alx{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;border-radius:12px;font-size:22px;line-height:1;color:var(--mute);cursor:pointer}.alx:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.alw.off .al{background:transparent;border:1px dashed var(--line)}.alw.off .al .ic{opacity:.55}.aldis{display:block;margin:2px 0 10px;min-height:44px;font-size:14px}
 .met4{grid-template-columns:repeat(4,minmax(0,1fr))}.met4 b{font-size:22px}
 .det{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
 .det summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
@@ -330,6 +331,7 @@ ol.steps{margin:8px 0 0;padding-left:20px;font-size:15px}ol.steps li{margin:5px 
 .hjn{flex:1}.hjn b{display:block;font-size:15px;line-height:1.25}.hjn small{color:var(--mute);font-size:12.5px}
 .hjb{flex:none;height:44px;padding:0 14px;font-size:14px}.hjb.on{background:var(--hotBg);color:var(--hotI);border-color:var(--hot)}
 .avh,.avr{display:grid;grid-template-columns:minmax(0,1fr) 58px 66px 34px;gap:6px;align-items:center}.avh{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:4px}
+.exh,.exr{display:grid;grid-template-columns:minmax(0,1fr) 72px 34px;gap:6px;align-items:center}.exh{font-size:12px;color:var(--mute);font-weight:700;margin-bottom:4px}.exr{margin-bottom:6px}.exr .inp{min-height:44px;padding:8px 10px}.shl .exs{font-size:13px;font-weight:700;color:var(--aprB);margin-left:6px}
 .avr{margin-bottom:6px}.avr .inp{min-height:44px;padding:8px 10px}.avx{border:0;background:none;font-size:24px;line-height:1;color:var(--mute);height:44px;padding:0}
 .fct{display:flex;align-items:center;gap:8px}.fct>div{flex:1;text-align:center}.fct b{display:block;font:700 32px/1 'Barlow Semi Condensed',sans-serif}.fct span{font-size:12.5px;color:var(--mute)}.fct .btn{height:48px;min-width:54px;padding:0 10px}
 .fbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}.fbar i{display:block;height:100%;border-radius:5px}
@@ -553,7 +555,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.6" : "1.9.6";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.7" : "1.9.7";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -623,15 +625,26 @@ function compute(){
   return m;
 }
 
+/* avisos dispensáveis: só os informativos levam "dis" (os de risco do REG, faltas e notas nunca) */
+let disShow = false;
+const DIS_EXP = {bk: 30*86400000};   /* lembrete de backup volta depois de 30 dias */
+const disOn = k => { if (!k) return false; const t = (S.cfg.dis||{})[k]; if (!t) return false; const e = DIS_EXP[k.split(':')[0]]; return !e || Date.now() - t < e; };
+document.addEventListener('click', e=>{
+  const d = e.target.closest('[data-dis],[data-undis],[data-disshow]'); if (!d) return;
+  if (d.hasAttribute('data-disshow')){ disShow = !disShow; render(); return; }
+  const before = JSON.stringify(S); S.cfg.dis = {...(S.cfg.dis||{})};
+  if (d.dataset.dis){ S.cfg.dis[d.dataset.dis] = Date.now(); commit(); toast('Aviso dispensado.', before); }
+  else { delete S.cfg.dis[d.dataset.undis]; commit(); toast('O aviso voltou para a lista.'); }
+});
 function alerts(m){
   const a = [], cfg = S.cfg;
   try { a.push(...semAlerts()); } catch(e){}
-  { const nv = updNova(); if (nv) a.push({k:'pri',c:null,act:'upd',t:`Versão ${nv.v} disponível`, s: nv.nov && nv.nov[0] ? nv.nov[0] : 'Toque para ver o que mudou e atualizar.'}); }
+  { const nv = updNova(); if (nv) a.push({k:'pri',c:null,act:'upd',dis:'upd:'+nv.v,t:`Versão ${nv.v} disponível`, s: nv.nov && nv.nov[0] ? nv.nov[0] : 'Toque para ver o que mudou e atualizar.'}); }
   if (updNovasPend(Object.keys(S.regs||{}).length > 0 || (S.acc||[]).length > 0)) a.push({k:'pri',c:null,act:'nov',t:`Novidades da versão ${APPV}`, s: UPD_NOVAS[0]});
   if (S.cfg.privV !== PRIV_V) a.push({k:'pri',c:null,act:'priv',t: S.cfg.privV ? `A política de privacidade mudou (versão ${PRIV_V})` : 'Como o app cuida dos seus dados', s: S.cfg.privV ? 'Toque para ler o que mudou.' : 'Tudo fica no seu celular. Toque para ler a política de privacidade.'});
   if (S.ori && S.ori.plano && !S.ori.plano.ok) a.push({k:'pri',c:null,go:'plano',t:'Seu orientador mandou um plano sugerido',s:`${S.ori.pnome||'Orientador'} indicou disciplinas para ${S.ori.plano.sem||'o próximo semestre'}. Veja em Planejar.`});
   for (const p of S.prazos.filter(p=>p.d).sort((x,y)=>x.d<y.d?-1:1)){ const dd = daysTo(p.d); if (dd<0 || dd>7) continue;
-    a.push({k:'pri',c:null,go:'plano',dd,t:`${pzName(p)} ${dd===0?'é hoje':dd===1?'é amanhã':`em ${dd} dias`}`,s:pzHint(p,m)}); }
+    a.push({k:'pri',c:null,go:'plano',dd,dis:`pz:${p.id||pzName(p)}:${p.d}`,t:`${pzName(p)} ${dd===0?'é hoje':dd===1?'é amanhã':`em ${dd} dias`}`,s:pzHint(p,m)}); }
   for (const d of D){
     const x = m[d.c]; if (x.ap) continue;
     if (x.st==='lim') a.push({k:'hot',c:d.c,t:`Limite de ${cfg.max} tentativas atingido`,s:'Limite que você definiu em Ajustes. Procure a coordenação do curso para ver suas opções.'});
@@ -645,13 +658,13 @@ function alerts(m){
   }
   try { a.push(...regAlerts(m)); } catch(e){}
   { const chA = D.filter(d=>m[d.c].ap).reduce((s,d)=>s+d.ch,0), et = extTot(), ac = accCalc();
-    if (chA/TOTAL>=.5 && et<cfg.extT) a.push({k:'warn',c:null,go:'horas',t:`Extensão: faltam ${fh(cfg.extT-et)} h`,s:`Você já passou da metade do curso e tem ${fh(et)} de ${cfg.extT} h de extensão.`});
-    if (ac.tot>=ac.T && ac.groups.size<2) a.push({k:'warn',c:null,go:'horas',t:'ACC: falta diversificar',s:'O barema exige atividades de pelo menos 2 grupos diferentes.'}); }
-  if (PWA && (Object.keys(S.regs).length || S.acc.length || S.ext.length)) { let lf = 0; try { lf = +localStorage.getItem('grade-full') || 0; } catch(e){} if (Date.now() - lf > 30*86400000) a.push({k:'warn',c:null,go:'ajustes',t: lf ? 'Faça um novo backup completo' : 'Faça seu primeiro backup completo',s:'No iPhone os dados ficam só no aparelho. Em Ajustes, gere o .zip e salve no app Arquivos ou no iCloud.'}); }
+    if (chA/TOTAL>=.5 && et<cfg.extT) a.push({k:'warn',c:null,go:'horas',dis:'ext',t:`Extensão: faltam ${fh(cfg.extT-et)} h`,s:`Você já passou da metade do curso e tem ${fh(et)} de ${cfg.extT} h de extensão.`});
+    if (ac.tot>=ac.T && ac.groups.size<2) a.push({k:'warn',c:null,go:'horas',dis:'acc',t:'ACC: falta diversificar',s:'O barema exige atividades de pelo menos 2 grupos diferentes.'}); }
+  if (PWA && (Object.keys(S.regs).length || S.acc.length || S.ext.length)) { let lf = 0; try { lf = +localStorage.getItem('grade-full') || 0; } catch(e){} if (Date.now() - lf > 30*86400000) a.push({k:'warn',c:null,go:'ajustes',dis:'bk',t: lf ? 'Faça um novo backup completo' : 'Faça seu primeiro backup completo',s:'No iPhone os dados ficam só no aparelho. Em Ajustes, gere o .zip e salve no app Arquivos ou no iCloud.'}); }
   D.filter(d=>m[d.c].flex).sort(byPri).slice(0,2)
-   .forEach(d=>a.push({k:'pri',c:d.c,t:'Dá para pedir quebra de pré-requisito',s:`Cursando ${nm(BY[m[d.c].flex])} junto no mesmo semestre (Art. 46 do REG). Veja as condições na ficha.`}));
+   .forEach(d=>a.push({k:'pri',c:d.c,dis:'flex:'+d.c,t:'Dá para pedir quebra de pré-requisito',s:`Cursando ${nm(BY[m[d.c].flex])} junto no mesmo semestre (Art. 46 do REG). Veja as condições na ficha.`}));
   D.filter(d=>m[d.c].st==='lib' && d.tier===3).sort(byPri).slice(0,3)
-   .forEach(d=>a.push({k:'pri',c:d.c,t:'Liberada e prioritária',s:`Destrava ${d.ab} matérias, numa cadeia de ${d.dp} semestres pela frente.`}));
+   .forEach(d=>a.push({k:'pri',c:d.c,dis:'lib:'+d.c,t:'Liberada e prioritária',s:`Destrava ${d.ab} matérias, numa cadeia de ${d.dp} semestres pela frente.`}));
   return a;
 }
 
@@ -768,7 +781,7 @@ function render(){
   try { renderOriPlan(); renderOri(); } catch(e){}
   try { renderSemBox(); } catch(e){ logErr('semestre: '+e.message); }
   try { const H = S.hor, ns = H ? Object.keys(H.sel||{}).length : 0; $('#horCardP').innerHTML = `<button class="simcard" data-go="horario"><span><b>Grade horária${H && H.per ? ' · ' + esc(H.per) : ''}</b><span>${H && Object.keys(H.of||{}).length ? (ns ? `${ns} disciplina${ns>1?'s':''} na sua semana` : 'Oferta importada: escolha as turmas') : 'Importe a oferta do SIGAA e monte sua semana'}</span></span><span class="go">›</span></button>`; if (location.hash==='#horario') renderHor(); } catch(e){}
-  const m = compute(), al = alerts(m);
+  const m = compute(), alAll = alerts(m), al = alAll.filter(x=>!disOn(x.dis)), alD = alAll.filter(x=>disOn(x.dis));
   const chA = D.filter(d=>m[d.c].ap).reduce((a,d)=>a+d.ch,0);
   const pct = Math.round(chA/TOTAL*100);
   $('#pct').innerHTML = pct+'<small>%</small>';
@@ -791,7 +804,10 @@ function render(){
   const ic = {hot:'!',warn:'!',pri:'↑'};
   let ah = '';
   if (!nA && !nC) ah = `<div class="al pri"><span class="ic">↑</span><span><b>Comece pelo que você já passou</b><span class="sb">Importe o PDF do seu histórico do SIGAA e o app preenche tudo sozinho. Ou digite o código ou nome na busca e toque em <em>Aprovado</em>.</span><label class="btn pri certb" style="margin-top:10px;width:100%">Importar histórico (PDF)<input type="file" accept="application/pdf,.pdf" data-imp="hist"></label>${APK || PWA ? `<label class="btn certb" style="margin-top:8px;width:100%">Restaurar backup${APK ? ' (Download/MinhaGrade/Backup)' : ' (.zip ou .json)'}<input type="file" accept="application/json,.json,text/plain,application/zip,.zip" data-restore></label>` : ''}</span></div>`;
-  ah += al.map(a=>`<button class="al ${a.k}" ${a.c?`data-open="${a.c}"`:a.act?`data-act="${a.act}"`:`data-go="${a.go}"`}><span class="ic${a.dd!=null?' dd':''}">${a.dd!=null?(a.dd===0?'hoje':a.dd+'d'):ic[a.k]}</span><span><b>${esc(a.t)}</b><span class="sb">${a.c?`<em>${esc(nm(BY[a.c]))}</em> · `:''}${esc(a.s)}</span></span></button>`).join('');
+  const alH = (a, off) => { const b = `<button class="al ${a.k}" ${a.c?`data-open="${a.c}"`:a.act?`data-act="${a.act}"`:`data-go="${a.go}"`}><span class="ic${a.dd!=null?' dd':''}">${a.dd!=null?(a.dd===0?'hoje':a.dd+'d'):ic[a.k]}</span><span><b>${esc(a.t)}</b><span class="sb">${a.c?`<em>${esc(nm(BY[a.c]))}</em> · `:''}${esc(a.s)}</span></span></button>`;
+    return a.dis ? `<div class="alw${off?' off':''}">${b}<button class="alx" ${off?`data-undis="${esc(a.dis)}" aria-label="Mostrar este aviso de novo"`:`data-dis="${esc(a.dis)}" aria-label="Dispensar este aviso"`}>${off?'↺':'×'}</button></div>` : b; };
+  ah += al.map(a=>alH(a)).join('');
+  if (alD.length) ah += `<button class="link aldis" data-disshow aria-expanded="${disShow}">${disShow ? 'Esconder' : 'Ver'} ${alD.length} aviso${alD.length>1?'s':''} dispensado${alD.length>1?'s':''}</button>` + (disShow ? alD.map(a=>alH(a,1)).join('') : '');
   if (ah) ah = `<h2>Avisos <small>${nAl}</small></h2>` + ah;
   if (nA || nC) { const sb = simBadge(); ah = `<button class="simcard ${sb.k}" data-go="sim"><span><b>${esc(sb.t)}</b><span>${esc(sb.s)}</span></span><span class="go">›</span></button>` + ah; $('#simCardP').innerHTML = `<button class="simcard ${sb.k}" data-go="sim"><span><b>${esc(sb.t)}</b><span>Abrir o simulador e ver o caminho crítico</span></span><span class="go">›</span></button>`; } else $('#simCardP').innerHTML = '';
   $('#alerts').innerHTML = ah;
@@ -2401,10 +2417,12 @@ function semCalc(c){
   const x = semPeek(c) || {av: [], f: 0};
   const av = x.av.filter(a=>num(a.p) > 0), feitos = av.filter(a=>num(a.v) != null), faltam = av.filter(a=>num(a.v) == null);
   const P = av.reduce((s,a)=>s+num(a.p),0), pf = feitos.reduce((s,a)=>s+num(a.p),0), soma = feitos.reduce((s,a)=>s+num(a.p)*num(a.v),0);
-  const parcial = pf ? soma/pf : null, final = !faltam.length && P ? soma/P : null;
-  const pr = faltam.reduce((s,a)=>s+num(a.p),0), precisa = pr ? (SEM_MIN*P - soma)/pr : null;
+  /* pontos extras: somados direto na média (parcial e final), com teto de 10 */
+  const ex = (x.ex||[]).filter(e=>num(e.v) > 0), E = Math.round(ex.reduce((s,e)=>s+num(e.v),0)*10)/10;
+  const parcial = pf ? Math.min(10, soma/pf + E) : null, final = !faltam.length && P ? Math.min(10, soma/P + E) : null;
+  const pr = faltam.reduce((s,a)=>s+num(a.p),0), precisa = pr ? ((SEM_MIN - E)*P - soma)/pr : null;
   const tot = semCH(c), lim = Math.floor(tot*(1-SEM_FREQ)), f = x.f||0;
-  return {av, feitos, faltam, P, parcial, final, precisa, tot, lim, f, resta: lim - f, rf: atipRF()};
+  return {av, feitos, faltam, P, parcial, final, precisa, ex, E, tot, lim, f, resta: lim - f, rf: atipRF()};
 }
 function semLine(c){
   const k = semCalc(c); let nota = 'sem notas lançadas', cls = '';
@@ -2454,15 +2472,20 @@ function semAlerts(){
 let acompC = null;
 function openAcomp(c){
   acompC = c; openC = null; openF = {kind:'acomp', c}; fPend = [];
-  const x = semOf(c), k = semCalc(c), n = horName(c);
-  const res = k.final != null ? (k.final >= SEM_MIN ? `<div class="box info">Média final <b>${f1n(k.final)}</b>: aprovado na nota${k.rf || k.f <= k.lim ? '' : ', mas reprovado por falta'}.</div>` : `<div class="box hot">Média final <b>${f1n(k.final)}</b>: abaixo de 5,0.</div>`)
+  const x = semOf(c), k = semCalc(c), n = horName(c); x.ex = x.ex || [];
+  const exT = k.E ? ` Inclui <b>+${f1n(k.E)}</b> de pontos extras.` : '';
+  const res = k.final != null ? (k.final >= SEM_MIN ? `<div class="box info">Média final <b>${f1n(k.final)}</b>: aprovado na nota${k.rf || k.f <= k.lim ? '' : ', mas reprovado por falta'}.${exT}</div>` : `<div class="box hot">Média final <b>${f1n(k.final)}</b>: abaixo de 5,0.${exT}</div>`)
     : !k.av.length ? `<p class="hint">Cadastre as avaliações do plano de ensino (nome e peso). Comece por um modelo:</p><div class="two"><button class="btn" data-preset="2">2 provas</button><button class="btn" data-preset="3">3 provas</button></div>`
-    : k.precisa == null ? '' : k.precisa <= 0 ? `<div class="box info">Média parcial <b>${f1n(k.parcial)}</b>: já garantiu 5,0 na nota, mesmo zerando o que falta.</div>`
-    : k.precisa > 10 ? `<div class="box hot">Média parcial <b>${f1n(k.parcial ?? 0)}</b>. Mesmo tirando 10 no que falta, não chega a 5,0.</div>`
-    : `<div class="box ${k.precisa > 7.5 ? 'warn' : 'info'}">Para fechar com 5,0, precisa de média <b>${f1n(k.precisa)}</b> em ${k.faltam.map(a=>esc(a.n||'avaliação')).join(', ')}.${k.feitos.length ? ` Média parcial: ${f1n(k.parcial)}.` : ''}</div>`;
+    : k.precisa == null ? '' : k.precisa <= 0 ? `<div class="box info">${k.parcial != null ? `Média parcial <b>${f1n(k.parcial)}</b>: já` : 'Com os pontos extras, já'} garantiu 5,0 na nota, mesmo zerando o que falta.${exT}</div>`
+    : k.precisa > 10 ? `<div class="box hot">Média parcial <b>${f1n(k.parcial ?? 0)}</b>. Mesmo tirando 10 no que falta, não chega a 5,0.${exT}</div>`
+    : `<div class="box ${k.precisa > 7.5 ? 'warn' : 'info'}">Para fechar com 5,0, precisa de média <b>${f1n(k.precisa)}</b> em ${k.faltam.map(a=>esc(a.n||'avaliação')).join(', ')}.${k.feitos.length ? ` Média parcial: ${f1n(k.parcial)}.` : ''}${exT}</div>`;
   $('#shB').innerHTML = `<button class="shx" data-close aria-label="Fechar">×</button><div class="kick">${esc(c)} · ${esc(PER)}</div><h3 id="shT">${esc(n)}</h3>
     <div class="shl" style="margin-top:6px">Notas</div>
-    ${x.av.length ? `<div class="avh"><span>Avaliação</span><span>Peso</span><span>Nota</span><span></span></div>${x.av.map((a,i)=>`<div class="avr"><input class="inp" data-av="${i}|n" value="${esc(a.n||'')}" maxlength="30" aria-label="Nome da avaliação"><input class="inp" data-av="${i}|p" value="${esc(String(a.p??'1').replace('.',','))}" inputmode="decimal" aria-label="Peso"><input class="inp" data-av="${i}|v" value="${a.v==null||a.v===''?'':esc(String(a.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Nota de 0 a 10"><button class="avx" data-avdel="${i}" aria-label="Remover avaliação">×</button></div>`).join('')}<button class="btn add" data-avadd style="margin:8px 0 0">+ Avaliação</button>` : ''}
+    ${x.av.length ? `<div class="avh"><span>Avaliação</span><span>Peso</span><span>Nota</span><span></span></div>${x.av.map((a,i)=>`<div class="avr"><input class="inp" data-av="${i}|n" value="${esc(a.n||'')}" maxlength="30" aria-label="Nome da avaliação"><input class="inp" data-av="${i}|p" value="${esc(String(a.p??'1').replace('.',','))}" inputmode="decimal" aria-label="Peso"><input class="inp" data-av="${i}|v" value="${a.v==null||a.v===''?'':esc(String(a.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Nota de 0 a 10"><button class="avx" data-avdel="${i}" aria-label="Remover avaliação">×</button></div>`).join('')}<button class="btn add" data-avadd style="margin:8px 0 0">+ Avaliação</button>
+    <div class="shl">Pontos extras${k.E ? ` <small class="exs">+${f1n(k.E)} na média</small>` : ''}</div>
+    ${x.ex.length ? `<div class="exh"><span>Motivo</span><span>Pontos</span><span></span></div>${x.ex.map((e,i)=>`<div class="exr"><input class="inp" data-ex="${i}|n" value="${esc(e.n||'')}" maxlength="30" placeholder="Ex.: lista, seminário" aria-label="Motivo do ponto extra"><input class="inp" data-ex="${i}|v" value="${e.v==null||e.v===''?'':esc(String(e.v).replace('.',','))}" inputmode="decimal" placeholder="—" aria-label="Pontos extras"><button class="avx" data-exdel="${i}" aria-label="Remover ponto extra">×</button></div>`).join('')}` : ''}
+    <button class="btn add" data-exadd style="margin:${x.ex.length ? '2px' : '0'} 0 0">+ Ponto extra</button>
+    <p class="hint" style="margin:6px 0 0">Somados direto na média${x.ex.length ? '' : ' (parcial e final)'}, até o máximo de 10. Se o professor somou numa prova específica, lance na nota dela.</p>` : ''}
     <div id="acRes" style="margin-top:10px">${res}</div>
     <div class="shl">Faltas</div>
     <div class="fct"><button class="btn" data-fal="-1" aria-label="Tirar uma falta">−</button><div><b id="acF">${k.f}</b><span>de ${k.lim} permitidas</span></div><button class="btn" data-fal="1" aria-label="Somar uma falta">+1</button><button class="btn" data-fal="2" aria-label="Somar duas faltas">+2</button></div>
@@ -2482,6 +2505,10 @@ $('#shB').addEventListener('change', e=>{
     if (f==='p'){ const v = num(t.value); a.p = v != null && v > 0 ? Math.min(v, 100) : 1; }
     if (f==='v'){ const v = num(t.value); if (t.value.trim() && (v == null || v < 0 || v > 10)){ toast('Nota de 0 a 10.'); t.value = a.v==null ? '' : String(a.v).replace('.',','); return; } a.v = v == null ? null : Math.round(v*10)/10; }
     commit(); reAcomp(); return; }
+  if (t.dataset.ex){ const [i, f] = t.dataset.ex.split('|'), ex = (x.ex = x.ex || [])[+i]; if (!ex) return;
+    if (f==='n') ex.n = t.value.trim().slice(0,30);
+    if (f==='v'){ const v = num(t.value); if (t.value.trim() && (v == null || v < 0 || v > 10)){ toast('Pontos extras de 0 a 10.'); t.value = ex.v==null ? '' : String(ex.v).replace('.',','); return; } ex.v = v == null ? null : Math.round(v*100)/100; }
+    commit(); reAcomp(); return; }
   if (t.id==='acTot'){ const v = parseInt(t.value,10); x.tot = v > 0 && v < 400 ? v : null; commit(); reAcomp(); }
 });
 document.addEventListener('click', e=>{
@@ -2496,6 +2523,8 @@ document.addEventListener('click', e=>{
   const x = semOf(openF.c);
   const ps = t.closest('[data-preset]'); if (ps){ x.av = Array.from({length: +ps.dataset.preset}, (_,i)=>({n:`Prova ${i+1}`, p:1, v:null})); commit(); reAcomp(); return; }
   if (t.closest('[data-avadd]')){ x.av.push({n:`Avaliação ${x.av.length+1}`, p:1, v:null}); commit(); reAcomp(); setTimeout(()=>{ const ins = document.querySelectorAll('#shB [data-av$="|n"]'); if (ins.length) ins[ins.length-1].select(); }, 30); return; }
+  if (t.closest('[data-exadd]')){ (x.ex = x.ex || []).push({n:'', v:null}); commit(); reAcomp(); setTimeout(()=>{ const ins = document.querySelectorAll('#shB [data-ex$="|n"]'); if (ins.length) ins[ins.length-1].focus(); }, 30); return; }
+  const xd = t.closest('[data-exdel]'); if (xd){ (x.ex||[]).splice(+xd.dataset.exdel, 1); commit(); reAcomp(); return; }
   const dl = t.closest('[data-avdel]'); if (dl){ x.av.splice(+dl.dataset.avdel, 1); commit(); reAcomp(); return; }
   const fa = t.closest('[data-fal]'); if (fa){ x.f = Math.max(0, (x.f||0) + (+fa.dataset.fal)); commit(); reAcomp(); return; }
   const sa = t.closest('[data-semapr]'); if (sa){ const c = sa.dataset.semapr, k = semCalc(c); closeSheet(); act(c, 'A', PER, Math.round(k.final*10)/10); return; }
@@ -2585,7 +2614,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Regras conferidas com o regulamento atualizado (REG até a Res. CEAA 036/2025): não existe mais limite de tentativas por disciplina.", "Avisos novos do REG: regime de observação do desempenho, limite de 2 trancamentos por disciplina e de 20% da carga trancada.", "O app avisa quando dá para pedir quebra de pré-requisito (Art. 46).", "Horário noturno oficial (19:00 às 22:20) e oferta do CCBS (Microbiologia) na grade horária.", "Oferta compartilhada pela turma e aviso de versão nova.", "Contraste e botões melhorados para facilitar a leitura e o toque."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Pontos extras: na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der. Eles entram na média e no quanto falta para o 5,0.", "Avisos informativos agora têm um × para dispensar (disciplina liberada, quebra de pré-requisito, prazos, extensão, ACC, backup e versão nova).", "Os dispensados ficam em \"Ver avisos dispensados\", de onde dá para trazer de volta. Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).
