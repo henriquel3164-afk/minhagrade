@@ -1,22 +1,21 @@
 {
  "aluno": {
-  "android": "1.9.9",
-  "ios": "2.9.9",
+  "android": "1.9.10",
+  "ios": "2.9.10",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Correção: o APK das versões 1.9.7 e 1.9.8 tinha saído com o app antigo por dentro. Agora os pontos extras e os avisos dispensáveis chegam de verdade no Android.",
-   "Na ficha de notas de cada disciplina do semestre, lance os pontos que o professor der: eles entram na média e no quanto falta para o 5,0.",
-   "Avisos informativos têm um × para dispensar; os dispensados ficam em \"Ver avisos dispensados\". Avisos de risco do regulamento, de faltas e de notas continuam sempre visíveis."
+   "Optativas atualizadas com a lista oficial do colegiado: códigos oficiais (ex.: Geoprocessamento agora é CET5089) e 8 optativas novas do CEHU.",
+   "O histórico do SIGAA e a oferta agora reconhecem essas optativas pelo código, sem criar duplicadas. Dispensas de carga optativa (CETX) somam nas horas.",
+   "O que você já tinha salvo com os códigos antigos foi migrado sozinho."
   ]
  },
  "orientador": {
-  "android": "1.5",
-  "ios": "1.5",
+  "android": "1.6",
+  "ios": "1.6",
   "apk": "orientador/MinhaGradeOrientador.apk",
   "novidades": [
-   "Tentativas sem limite e regime de observação, conforme o regulamento atualizado (REG até a Res. CEAA 036/2025).",
-   "O app avisa quando sair uma versão nova.",
-   "Botões maiores, mais fáceis de tocar."
+   "Optativas com os códigos oficiais da lista do colegiado (out/2026) e 8 optativas novas.",
+   "Alunos em versão antiga continuam aparecendo com o nome certo das optativas."
   ]
  }
 }
