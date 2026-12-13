@@ -1,0 +1,510 @@
+{
+ "size": [
+  260,
+  94
+ ],
+ "scene": [
+  1,
+  1
+ ],
+ "planes": [
+  "mid",
+  "far"
+ ],
+ "backdrop": true,
+ "shapes": [
+  {
+   "id": "sky",
+   "plane": "sky",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tone": "#083d52",
+   "form": "flat"
+  },
+  {
+   "id": "cloud",
+   "plane": "sky",
+   "box": [
+    0.235,
+    0.06,
+    0.09,
+    0.09
+   ],
+   "kind": "ellipse",
+   "tone": "#c9dde3",
+   "form": {
+    "kind": "round",
+    "of": "dome"
+   },
+   "pattern": "clumps",
+   "edge": {
+    "kind": "scallop",
+    "amp": 0.02,
+    "cell": 0.03
+   }
+  },
+  {
+   "id": "ridge",
+   "plane": "far",
+   "outline": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.11,
+     0.22
+    ],
+    [
+     0.23,
+     0.3
+    ],
+    [
+     0.35,
+     0.23
+    ],
+    [
+     0.46,
+     0.29
+    ],
+    [
+     0.57,
+     0.33
+    ],
+    [
+     0.68,
+     0.24
+    ],
+    [
+     0.8,
+     0.28
+    ],
+    [
+     0.9,
+     0.25
+    ],
+    [
+     1,
+     0.22
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "tone": "#15607a",
+   "form": "relief",
+   "pattern": {
+    "kind": "grain",
+    "cell": 0.03
+   },
+   "edge": {
+    "kind": "wobble",
+    "amp": 0.01,
+    "cell": 0.05
+   }
+  },
+  {
+   "id": "hills",
+   "plane": "mid",
+   "outline": [
+    [
+     0,
+     0.47
+    ],
+    [
+     0.14,
+     0.37
+    ],
+    [
+     0.27,
+     0.44
+    ],
+    [
+     0.42,
+     0.35
+    ],
+    [
+     0.55,
+     0.4
+    ],
+    [
+     0.67,
+     0.42
+    ],
+    [
+     0.83,
+     0.34
+    ],
+    [
+     0.95,
+     0.37
+    ],
+    [
+     1,
+     0.36
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "tone": "#0e4d63",
+   "form": "relief",
+   "pattern": {
+    "kind": "grain",
+    "cell": 0.03
+   },
+   "edge": {
+    "kind": "wobble",
+    "amp": 0.012,
+    "cell": 0.04
+   }
+  },
+  {
+   "id": "water",
+   "plane": "play",
+   "box": [
+    0,
+    0.4,
+    0.71,
+    0.52
+   ],
+   "tone": "#1f8fae",
+   "form": "flat",
+   "pattern": {
+    "kind": "streaks",
+    "cell": 0.025
+   },
+   "reflect": 0.55,
+   "gloss": 0.6,
+   "cast": "none"
+  },
+  {
+   "id": "valley",
+   "plane": "fore",
+   "outline": [
+    [
+     0,
+     0.23
+    ],
+    [
+     0.06,
+     0.26
+    ],
+    [
+     0.12,
+     0.36
+    ],
+    [
+     0.18,
+     0.55
+    ],
+    [
+     0.24,
+     0.72
+    ],
+    [
+     0.31,
+     0.83
+    ],
+    [
+     0.64,
+     0.87
+    ],
+    [
+     0.71,
+     0.88
+    ],
+    [
+     0.83,
+     0.9
+    ],
+    [
+     0.9,
+     0.87
+    ],
+    [
+     1,
+     0.846
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "tone": "#0b3138",
+   "form": "relief",
+   "pattern": {
+    "kind": "clumps",
+    "cell": 0.03
+   },
+   "edge": {
+    "kind": "wobble",
+    "amp": 0.008,
+    "cell": 0.03
+   }
+  },
+  {
+   "id": "river",
+   "plane": "play",
+   "box": [
+    0.83,
+    0.855,
+    0.17,
+    0.035
+   ],
+   "tone": "#2aa6c4",
+   "form": "flat",
+   "pattern": "streaks",
+   "reflect": 0.4,
+   "gloss": 0.5,
+   "cast": "none"
+  },
+  {
+   "id": "dam",
+   "plane": "play",
+   "outline": [
+    [
+     0.706,
+     0.231
+    ],
+    [
+     0.744,
+     0.231
+    ],
+    [
+     0.844,
+     0.905
+    ],
+    [
+     0.706,
+     0.905
+    ]
+   ],
+   "tone": "#b9c4c8",
+   "form": {
+    "kind": "plane",
+    "pitch": 0,
+    "yaw": 35
+   },
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.09
+   }
+  },
+  {
+   "id": "crest",
+   "plane": "play",
+   "box": [
+    0.704,
+    0.205,
+    0.044,
+    0.03
+   ],
+   "tone": "#e6ecee",
+   "form": "flat"
+  },
+  {
+   "id": "tower",
+   "plane": "play",
+   "box": [
+    0.639,
+    0.292,
+    0.026,
+    0.59
+   ],
+   "tone": "#a9b6ba",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": {
+    "kind": "courses",
+    "cell": 0.06
+   }
+  },
+  {
+   "id": "bridge",
+   "plane": "play",
+   "box": [
+    0.664,
+    0.268,
+    0.044,
+    0.018
+   ],
+   "tone": "#c4ced1",
+   "form": "flat"
+  },
+  {
+   "id": "gauge",
+   "plane": "play",
+   "box": [
+    0.556,
+    0.292,
+    0.024,
+    0.585
+   ],
+   "tone": "#e9ecee",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   },
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.055
+   }
+  },
+  {
+   "id": "gaugecap",
+   "plane": "play",
+   "box": [
+    0.552,
+    0.272,
+    0.032,
+    0.024
+   ],
+   "tone": "#ff5b3a",
+   "form": "flat"
+  },
+  {
+   "id": "outlet",
+   "plane": "play",
+   "box": [
+    0.7,
+    0.8,
+    0.028,
+    0.04
+   ],
+   "tone": "#6f7c81",
+   "form": "flat"
+  },
+  {
+   "id": "post",
+   "plane": "play",
+   "box": [
+    0.036,
+    0.12,
+    0.008,
+    0.12
+   ],
+   "tone": "#8d9ba0",
+   "form": "flat"
+  },
+  {
+   "id": "funnel",
+   "plane": "play",
+   "box": [
+    0.024,
+    0.045,
+    0.031,
+    0.08
+   ],
+   "tone": "#dfe6e8",
+   "form": {
+    "kind": "round",
+    "of": "cylinder"
+   }
+  },
+  {
+   "id": "lamp",
+   "plane": "play",
+   "box": [
+    0.725,
+    0.175,
+    0.008,
+    0.03
+   ],
+   "tone": "#ffd27a",
+   "role": "light",
+   "emis": 110
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 125,
+   "elevation": 40,
+   "behind": false,
+   "color": "#e6f4ff",
+   "intensity": 1.05
+  },
+  "fill": {
+   "near": 0.42,
+   "far": 0.55
+  },
+  "haze": {
+   "color": "#2b6f84",
+   "from": 0.2,
+   "to": 0.6
+  },
+  "lamps": [
+   {
+    "x": 0.729,
+    "y": 0.19,
+    "color": "#ffd27a",
+    "radius": 0.35,
+    "intensity": 0.8
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "water",
+   "box": [
+    0.32,
+    0.45,
+    0.2,
+    0.35
+   ],
+   "shape": "water"
+  },
+  {
+   "name": "dam",
+   "box": [
+    0.71,
+    0.3,
+    0.07,
+    0.55
+   ],
+   "shape": "dam"
+  },
+  {
+   "name": "valley",
+   "box": [
+    0.02,
+    0.4,
+    0.15,
+    0.5
+   ],
+   "shape": "valley"
+  },
+  {
+   "name": "hills",
+   "box": [
+    0.3,
+    0.5,
+    0.25,
+    0.1
+   ],
+   "shape": "hills"
+  }
+ ]
+}
