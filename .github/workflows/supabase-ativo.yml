@@ -1,7 +1,7 @@
 # Manter o Supabase do Minha Grade ativo
 # Arquivo: .github/workflows/supabase-ativo.yml (repositório minhagrade)
 #
-# O que faz, duas vezes por semana (segunda e quinta, 08:17 de Brasília):
+# O que faz, todo dia às 08:17 de Brasília (era 2x por semana; em 12/2026 o projeto pausou mesmo assim):
 #  1) Faz uma consulta só de leitura no banco (oferta_get). Isso conta como uso, e o Supabase
 #     não pausa o projeto, porque o plano gratuito pausa depois de 1 semana sem atividade no banco.
 #     Se o banco não responder, a tarefa falha e o GitHub manda um e-mail avisando:
@@ -16,7 +16,7 @@ name: Manter o Supabase ativo
 
 on:
   schedule:
-    - cron: '17 11 * * 1,4'
+    - cron: '17 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,14 +31,16 @@ jobs:
           URL: https://bvioylvuatbswlxjzcdd.supabase.co/rest/v1/rpc/oferta_get
           KEY: sb_publishable_OGqFyophMBCr4Xqwh5evIA_gRQvGVgw
         run: |
+          # "|| true": se o endereço nem existir (projeto pausado), o curl falha e a tarefa
+          # precisa continuar para tentar de novo e mostrar o aviso certo
           for i in 1 2 3; do
-            code=$(curl -s -o resposta.json -w '%{http_code}' -X POST "$URL" \
-              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
-            echo "Tentativa $i: HTTP $code"
+            code=$(curl -s --max-time 30 -o resposta.json -w '%{http_code}' -X POST "$URL" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}' || true)
+            echo "Tentativa $i: HTTP ${code:-sem resposta}"
             if [ "$code" = "200" ]; then echo "Supabase ativo."; exit 0; fi
-            sleep 30
+            [ "$i" -lt 3 ] && sleep 30
           done
-          echo "::error::O Supabase não respondeu. Ele pode estar pausado: abra supabase.com/dashboard e retome o projeto."
+          echo "::error::O Supabase não respondeu (provavelmente pausado). Abra supabase.com/dashboard, entre no projeto minhagrade e clique em Restore/Resume."
           exit 1
 
   manter-tarefa-ligada:
