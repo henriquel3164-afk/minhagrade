@@ -1,12 +1,12 @@
 {
  "aluno": {
-  "android": "1.9.11",
-  "ios": "2.9.11",
+  "android": "1.9.12",
+  "ios": "2.9.12",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Para quem está chegando: na primeira vez que o app abre, as 7 disciplinas do 1º semestre já vêm marcadas como cursando, como na matrícula feita pela coordenação.",
-   "Um cartão no Início pede para conferir: dá para desmarcar alguma (lista de espera) ou tocar em \"Não sou calouro\".",
-   "Quem já usa o app não é afetado."
+   "Novo botão ? ao lado da busca: explica para que serve cada parte da aba em que você está.",
+   "Tutorial completo das 6 abas: abra pelo ? e toque em \"Ver tutorial completo\". Quem instala o app pela primeira vez já começa por ele.",
+   "Para calouros, o 1º semestre continua vindo marcado como cursando, com um cartão para conferir."
   ]
  },
  "orientador": {
