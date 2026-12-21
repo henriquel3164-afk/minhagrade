@@ -277,6 +277,7 @@ select.inp{appearance:auto}
 .chk label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
 .chk input{flex:none;width:20px;height:20px;accent-color:var(--seaI)}
 .al .ic.dd{font-size:13px;line-height:1}
+.calw{cursor:default}.calL{margin-top:8px;display:flex;flex-direction:column;gap:2px}.calI{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.calI input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0}.calI span{font-size:15px;line-height:1.25}.calI small{display:block;font-size:12px;color:var(--mute)}
 .alw{position:relative}.alw .al{padding-right:50px}.alx{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;border-radius:12px;font-size:22px;line-height:1;color:var(--mute);cursor:pointer}.alx:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.alw.off .al{background:transparent;border:1px dashed var(--line)}.alw.off .al .ic{opacity:.55}.aldis{display:block;margin:2px 0 10px;min-height:44px;font-size:14px}
 .met4{grid-template-columns:repeat(4,minmax(0,1fr))}.met4 b{font-size:22px}
 .det{margin:8px 0;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
@@ -555,7 +556,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.10" : "1.9.10";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.11" : "1.9.11";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -598,7 +599,12 @@ const norm = j => { const f = fresh(), o = migOptCodes(JSON.parse(JSON.stringify
 /* 2.9: orientação da coordenação — trancamento não conta como tentativa. Migra uma vez quem tinha o padrão antigo. */
 const migTr = st => { if (st.cfg.trM!==1){ st.cfg.tr = false; st.cfg.trM = 1; } return st; };
 let S = fresh();
-try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v===1) S = norm(j); } catch(e) {}
+let PRIMEIRA = false;
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.v===1) S = norm(j); else if (!j) PRIMEIRA = true; } catch(e) {}
+/* 1.9.11: calouro recebe da coordenação as disciplinas do 1º semestre ("prato feito").
+   Na primeira abertura o app já as marca como cursando e pede para conferir (lista de espera pode não ter todas). */
+const SEM1 = () => D.filter(d=>d.s===1).map(d=>d.c);
+if (PRIMEIRA){ for (const c of SEM1()) S.regs[c] = {t:[], cur:true}; S.cfg.cal = 'pend'; }
 { const raw = (()=>{ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } })(); if (raw && raw.cfg && raw.cfg.trM!==1){ migTr(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} } }
 function migrateOpt(st){ if (st.oregs && Object.keys(st.oregs).length) return; st.oregs = {}; for (const sl of ['OPT1','OPT2','OPT3','OPT4']){ const o = st.opt && st.opt[sl], r = st.regs[sl]; if (o && o.c && r){ st.oregs[o.c] = JSON.parse(JSON.stringify(r)); if (!OPT_PPC_CODES.has(o.c)) { st.optCat = st.optCat || []; if (!st.optCat.some(x=>x.c===o.c)) st.optCat.push({c:o.c, n:o.n||o.c, ch:60, pre:[], t:'x'}); } } } }
 const nm = d => (d.cat==='opt' && S.opt[d.c]?.n) || d.n;
@@ -647,6 +653,14 @@ function compute(){
   return m;
 }
 
+/* cartão do calouro (1.9.11) */
+document.addEventListener('change', e=>{ const t = e.target.closest('[data-calc]'); if (!t) return;
+  const r = S.regs[t.dataset.calc] || (S.regs[t.dataset.calc] = {t:[], cur:false}); r.cur = t.checked; commit(); render(); });
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-cal]'); if (!b) return;
+  const before = JSON.stringify(S);
+  if (b.dataset.cal==='ok'){ S.cfg.cal = 'ok'; commit(); render(); toast('Pronto! Bom começo de curso.'); return; }
+  for (const c of SEM1()){ const r = S.regs[c]; if (r && !r.t.length) r.cur = false; }
+  S.cfg.cal = 'no'; commit(); render(); toast('Desmarcado. Importe seu histórico para o app preencher tudo.', before); });
 /* avisos dispensáveis: só os informativos levam "dis" (os de risco do REG, faltas e notas nunca) */
 let disShow = false;
 const DIS_EXP = {bk: 30*86400000};   /* lembrete de backup volta depois de 30 dias */
@@ -662,7 +676,7 @@ function alerts(m){
   const a = [], cfg = S.cfg;
   try { a.push(...semAlerts()); } catch(e){}
   { const nv = updNova(); if (nv) a.push({k:'pri',c:null,act:'upd',dis:'upd:'+nv.v,t:`Versão ${nv.v} disponível`, s: nv.nov && nv.nov[0] ? nv.nov[0] : 'Toque para ver o que mudou e atualizar.'}); }
-  if (updNovasPend(Object.keys(S.regs||{}).length > 0 || (S.acc||[]).length > 0)) a.push({k:'pri',c:null,act:'nov',t:`Novidades da versão ${APPV}`, s: UPD_NOVAS[0]});
+  if (updNovasPend(!PRIMEIRA && (Object.keys(S.regs||{}).length > 0 || (S.acc||[]).length > 0))) a.push({k:'pri',c:null,act:'nov',t:`Novidades da versão ${APPV}`, s: UPD_NOVAS[0]});
   if (S.cfg.privV !== PRIV_V) a.push({k:'pri',c:null,act:'priv',t: S.cfg.privV ? `A política de privacidade mudou (versão ${PRIV_V})` : 'Como o app cuida dos seus dados', s: S.cfg.privV ? 'Toque para ler o que mudou.' : 'Tudo fica no seu celular. Toque para ler a política de privacidade.'});
   if (S.ori && S.ori.plano && !S.ori.plano.ok) a.push({k:'pri',c:null,go:'plano',t:'Seu orientador mandou um plano sugerido',s:`${S.ori.pnome||'Orientador'} indicou disciplinas para ${S.ori.plano.sem||'o próximo semestre'}. Veja em Planejar.`});
   for (const p of S.prazos.filter(p=>p.d).sort((x,y)=>x.d<y.d?-1:1)){ const dd = daysTo(p.d); if (dd<0 || dd>7) continue;
@@ -808,6 +822,7 @@ function render(){
   const pct = Math.round(chA/TOTAL*100);
   $('#pct').innerHTML = pct+'<small>%</small>';
   const nA = D.filter(d=>m[d.c].ap).length, nC = D.filter(d=>m[d.c].cur).length, nL = D.filter(d=>m[d.c].st==='lib').length;
+  const calOn = S.cfg.cal==='pend' && !nA;   /* cartão do calouro (1.9.11) */
   $('#kpis').innerHTML = `<div><b>${chA} h</b>de ${TOTAL} h</div><div><b>${nA}/${D.length}</b>aprovadas</div><div><b>${f3(ira())}</b>IRA</div><div><b>${nL}</b>liberadas</div>`;
   PCT = pct; sceneSet($('#scn .scn'), temaOn, pct/100);
   let mp = '';
@@ -820,17 +835,21 @@ function render(){
   fl.innerHTML = mp; flowHL();
   if (!flowInit){ flowInit = true; const c = D.find(d=>!m[d.c].ap && d.cat!=='opt'); const col = c && fl.querySelector(`[data-col="${c.s}"]`); if (col) fl.scrollLeft = col.offsetLeft - fl.offsetLeft - 16; } else fl.scrollLeft = keep;
   const nAl = al.length;
-  $('#bellN').textContent = nAl || ''; $('#navN').textContent = nAl || '';
+  $('#bellN').textContent = (nAl + (calOn?1:0)) || ''; $('#navN').textContent = (nAl + (calOn?1:0)) || '';
 
   /* início */
   const ic = {hot:'!',warn:'!',pri:'↑'};
   let ah = '';
-  if (!nA && !nC) ah = `<div class="al pri"><span class="ic">↑</span><span><b>Comece pelo que você já passou</b><span class="sb">Importe o PDF do seu histórico do SIGAA e o app preenche tudo sozinho. Ou digite o código ou nome na busca e toque em <em>Aprovado</em>.</span><label class="btn pri certb" style="margin-top:10px;width:100%">Importar histórico (PDF)<input type="file" accept="application/pdf,.pdf" data-imp="hist"></label>${APK || PWA ? `<label class="btn certb" style="margin-top:8px;width:100%">Restaurar backup${APK ? ' (Download/MinhaGrade/Backup)' : ' (.zip ou .json)'}<input type="file" accept="application/json,.json,text/plain,application/zip,.zip" data-restore></label>` : ''}</span></div>`;
+  if (calOn) ah = `<div class="al pri calw" role="group" aria-labelledby="calT"><span class="ic">✓</span><span style="flex:1;min-width:0"><b id="calT">Calouro? Seu 1º semestre já está marcado</b><span class="sb">A coordenação matricula todo ingressante nestas ${SEM1().length} disciplinas. Confira: quem entrou pela lista de espera às vezes fica sem alguma. Desmarque o que você não está cursando.</span>
+    <div class="calL">${SEM1().map(c=>`<label class="calI"><input type="checkbox" data-calc="${c}" ${m[c].cur?'checked':''}><span>${esc(nm(BY[c]))}<small>${c}</small></span></label>`).join('')}</div>
+    <div class="two" style="margin-top:10px"><button class="btn pri" data-cal="ok" style="margin:0">Está certo</button><button class="btn" data-cal="no" style="margin:0">Não sou calouro</button></div>
+    <label class="btn certb" style="margin-top:8px;width:100%">Já estou no curso: importar histórico (PDF)<input type="file" accept="application/pdf,.pdf" data-imp="hist"></label>${APK || PWA ? `<label class="btn certb" style="margin-top:8px;width:100%">Restaurar backup${APK ? ' (Download/MinhaGrade/Backup)' : ' (.zip ou .json)'}<input type="file" accept="application/json,.json,text/plain,application/zip,.zip" data-restore></label>` : ''}</span></div>`;
+  else if (!nA && !nC) ah = `<div class="al pri"><span class="ic">↑</span><span><b>Comece pelo que você já passou</b><span class="sb">Importe o PDF do seu histórico do SIGAA e o app preenche tudo sozinho. Ou digite o código ou nome na busca e toque em <em>Aprovado</em>.</span><label class="btn pri certb" style="margin-top:10px;width:100%">Importar histórico (PDF)<input type="file" accept="application/pdf,.pdf" data-imp="hist"></label>${APK || PWA ? `<label class="btn certb" style="margin-top:8px;width:100%">Restaurar backup${APK ? ' (Download/MinhaGrade/Backup)' : ' (.zip ou .json)'}<input type="file" accept="application/json,.json,text/plain,application/zip,.zip" data-restore></label>` : ''}</span></div>`;
   const alH = (a, off) => { const b = `<button class="al ${a.k}" ${a.c?`data-open="${a.c}"`:a.act?`data-act="${a.act}"`:`data-go="${a.go}"`}><span class="ic${a.dd!=null?' dd':''}">${a.dd!=null?(a.dd===0?'hoje':a.dd+'d'):ic[a.k]}</span><span><b>${esc(a.t)}</b><span class="sb">${a.c?`<em>${esc(nm(BY[a.c]))}</em> · `:''}${esc(a.s)}</span></span></button>`;
     return a.dis ? `<div class="alw${off?' off':''}">${b}<button class="alx" ${off?`data-undis="${esc(a.dis)}" aria-label="Mostrar este aviso de novo"`:`data-dis="${esc(a.dis)}" aria-label="Dispensar este aviso"`}>${off?'↺':'×'}</button></div>` : b; };
   ah += al.map(a=>alH(a)).join('');
   if (alD.length) ah += `<button class="link aldis" data-disshow aria-expanded="${disShow}">${disShow ? 'Esconder' : 'Ver'} ${alD.length} aviso${alD.length>1?'s':''} dispensado${alD.length>1?'s':''}</button>` + (disShow ? alD.map(a=>alH(a,1)).join('') : '');
-  if (ah) ah = `<h2>Avisos <small>${nAl}</small></h2>` + ah;
+  if (ah) ah = `<h2>Avisos <small>${nAl + (calOn?1:0)}</small></h2>` + ah;
   if (nA || nC) { const sb = simBadge(); ah = `<button class="simcard ${sb.k}" data-go="sim"><span><b>${esc(sb.t)}</b><span>${esc(sb.s)}</span></span><span class="go">›</span></button>` + ah; $('#simCardP').innerHTML = `<button class="simcard ${sb.k}" data-go="sim"><span><b>${esc(sb.t)}</b><span>Abrir o simulador e ver o caminho crítico</span></span><span class="go">›</span></button>`; } else $('#simCardP').innerHTML = '';
   $('#alerts').innerHTML = ah;
   const lib = D.filter(d=>m[d.c].st==='lib').sort(byPri);
@@ -1193,7 +1212,7 @@ function applyHist(st, I, clear){
     if (r.t.some(x=>x.r==='A')) r.cur = false;
     regs[code] = r;
   }
-  st.regs = regs; syncOpt(st);
+  st.regs = regs; syncOpt(st); if (st.cfg && st.cfg.cal==='pend') st.cfg.cal = 'imp';   /* histórico manda: some o cartão do calouro */
   st.plan = (st.plan||[]).filter(c=>!(regs[c] && regs[c].t.some(x=>x.r==='A')));
   const inf = I.ph.info || {}; if (inf.pm || inf.ing) st.perfil = {...(st.perfil||{}), pp: inf.pp || (st.perfil||{}).pp, pm: inf.pm || (st.perfil||{}).pm, ing: inf.ing || (st.perfil||{}).ing, curr: inf.curr};
 }
@@ -2636,7 +2655,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Optativas atualizadas com a lista oficial do colegiado: códigos oficiais (ex.: Geoprocessamento agora é CET5089) e 8 optativas novas do CEHU.", "O histórico do SIGAA e a oferta agora reconhecem essas optativas pelo código, sem criar duplicadas. Dispensas de carga optativa (CETX) somam nas horas.", "O que você já tinha salvo com os códigos antigos foi migrado sozinho."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Para quem está chegando: na primeira vez que o app abre, as 7 disciplinas do 1º semestre já vêm marcadas como cursando, como na matrícula feita pela coordenação.", "Um cartão no Início pede para conferir: dá para desmarcar alguma (lista de espera) ou tocar em \"Não sou calouro\".", "Quem já usa o app não é afetado."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).
