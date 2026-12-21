@@ -114,6 +114,14 @@ h1,h2,h3,.pct,.kpis b,.met b,.colh b{font-family:'Barlow Semi Condensed',Barlow,
 /* busca */
 .sbox{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
 .sin{position:relative}
+.srow{display:flex;gap:8px;align-items:center}.srow .sin{flex:1;min-width:0}
+.hlp{flex:none;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.hlp svg{width:24px;height:24px}.hlp:active{transform:scale(.96)}.hlp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hlpI{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}
+.hlpL{margin:12px 0 0;display:flex;flex-direction:column;gap:10px}.hlpL div{padding-left:12px;border-left:3px solid var(--line)}.hlpL dt{font-weight:700;font-size:15px;color:var(--ink)}.hlpL dd{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.tour{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:35;max-width:560px;margin:0 auto;max-height:50vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 0;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.tour h3{margin:2px 0 0;font-size:22px;outline:none}
+.tourB{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--card);padding:10px 0 16px}.tourB .btn{margin:0;flex:1;min-height:44px}.tourB .btn.pri{flex:1.4}
+@media (prefers-reduced-motion:no-preference){.tour:not([hidden]){animation:tourIn .22s ease-out}@keyframes tourIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 .sin svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute)}
 #q{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 44px 0 42px;font-size:16px}
 #q:focus{border-color:var(--seaI);outline:none}
@@ -369,8 +377,9 @@ ol.steps{margin:8px 0 0;padding-left:20px;font-size:15px}ol.steps li{margin:5px 
 </header></header>
 
 <div class="sbox"><div class="wrap">
- <div class="sin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+ <div class="srow"><div class="sin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
  <input id="q" type="search" placeholder="Código ou nome da disciplina" autocomplete="off" enterkeyhint="search" aria-label="Buscar disciplina"><button id="qx" aria-label="Limpar busca">×</button></div>
+ <button class="hlp" id="hlp" aria-label="Ajuda: o que tem nesta aba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 16.9h.01"/></svg></button></div>
  <div class="res" id="res"></div>
 </div></div>
 
@@ -556,7 +565,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.11" : "1.9.11";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.12" : "1.9.12";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -2655,7 +2664,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Para quem está chegando: na primeira vez que o app abre, as 7 disciplinas do 1º semestre já vêm marcadas como cursando, como na matrícula feita pela coordenação.", "Um cartão no Início pede para conferir: dá para desmarcar alguma (lista de espera) ou tocar em \"Não sou calouro\".", "Quem já usa o app não é afetado."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Novo botão ? ao lado da busca: explica para que serve cada parte da aba em que você está.", "Tutorial completo das 6 abas: abra pelo ? e toque em \"Ver tutorial completo\". Quem instala o app pela primeira vez já começa por ele.", "Para calouros, o 1º semestre continua vindo marcado como cursando, com um cartão para conferir."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).
@@ -2769,6 +2778,105 @@ document.addEventListener('click', e => {
   const u = e.target.closest('[data-ofuse]'); if (u){ ofUse(u.dataset.ofuse); return; }
   const s = e.target.closest('[data-ofshare]'); if (s){ ofShare(s); return; }
 });
+
+/* ---------- ajuda por aba (?) e tutorial (1.9.12) ---------- */
+const HELP = {
+  inicio: {t:'Início', i:'Seu painel: como está o curso e o que fazer agora.', it:[
+    ['Topo', 'Quanto do curso você já concluiu, horas, aprovadas, IRA e quantas disciplinas estão liberadas. A ilustração do tema avança junto com você.'],
+    ['Fluxograma', 'Todas as obrigatórias, semestre por semestre. Toque numa disciplina para ver a cadeia de pré-requisitos; as setas ‹ › passam os semestres. Listrada = cursando.'],
+    ['Avisos', 'O que pede sua atenção: prazos, riscos pelo regulamento, faltas, disciplinas que liberaram. Os avisos só informativos têm um × para dispensar.'],
+    ['Este semestre', 'Aparece quando há disciplinas marcadas como cursando. Toque numa para lançar notas com peso, pontos extras e faltas: o app calcula quanto falta para fechar com 5,0.'],
+    ['Liberadas agora', 'O que você já pode cursar, começando pelas que mais destravam outras. O + coloca no plano do próximo semestre.'],
+    ['Busca', 'A barra lá em cima acha qualquer disciplina pelo código ou pelo nome e abre a ficha dela.']]},
+  plano: {t:'Planejar', i:'Para montar o próximo semestre e não perder nenhuma data.', it:[
+    ['Formatura prevista', 'Abre o simulador: em que semestre você se forma, o que é crítico e o que acontece se reprovar em algo.'],
+    ['Grade horária', 'Importe a oferta do SIGAA (ou use a que a turma compartilhou) e monte sua semana sem choque de horário.'],
+    ['Plano em PDF', 'Gera um PDF do seu planejamento, bom para levar ao orientador.'],
+    ['Comparar com colegas', 'Troque um código com colegas para combinar o semestre juntos. Vai o que você passou, cursa e planejou; notas e IRA não vão.'],
+    ['Prazos', 'Matrícula, trancamento, fim do semestre… com lembretes. Importe o PDF do calendário acadêmico ou adicione à mão.'],
+    ['Cursando agora', 'As disciplinas que você marcou como cursando.'],
+    ['Se passar em tudo, libera', 'O que abre no próximo semestre se você for aprovado em tudo que está cursando.'],
+    ['Plano do próximo semestre', 'O que você escolheu (com o +) para pedir na matrícula.'],
+    ['Falta só 1 pré-requisito', 'Disciplinas travadas por uma única matéria: boas candidatas a prioridade.']]},
+  grade: {t:'Grade', i:'Todas as disciplinas obrigatórias em lista, semestre por semestre.', it:[
+    ['Filtros', 'Todas, Liberadas, Cursando, Aprovadas, Bloqueadas e Com alerta.'],
+    ['“abre N”', 'Quantas disciplinas dependem dessa ao longo do curso. Quanto maior o número, mais ela destrava.'],
+    ['Aprovar todas', 'Marca um semestre inteiro como aprovado de uma vez, para quem não importou o histórico.'],
+    ['Ficha da disciplina', 'Toque em qualquer disciplina, em qualquer aba: marque “Estou cursando”, registre Aprovado, Reprovado ou Trancado (com semestre e nota) e veja pré-requisitos, o que ela libera e a ementa.']]},
+  optativas: {t:'Optativas', i:'As optativas do curso, com os códigos da lista oficial do colegiado.', it:[
+    ['Filtros', 'Todas, Liberadas, Interesse, Cursando e Aprovadas.'],
+    ['Interesse', 'Marque as que você quer fazer um dia, para achar rápido depois.'],
+    ['Linhas de formação', 'Agrupadas como no PPC 2023, com pré-requisitos e ementa quando o PPC traz.'],
+    ['Horas', 'As optativas aprovadas somam para a carga de optativas exigida pelo curso.'],
+    ['Adicionar optativa', 'Para uma que não está na lista, como uma de outro curso.']]},
+  horas: {t:'Horas', i:'As horas que não vêm de disciplina: ACC e extensão.', it:[
+    ['ACC (barema)', 'Atividades complementares pelo barema do CCET, nos grupos G1 a G7. O app avisa se faltar variar de grupo.'],
+    ['Extensão', 'Horas de extensão, contando a carga integral de cada certificado.'],
+    ['Certificados', 'Cadastre cada atividade com a foto ou o PDF do certificado. Fica guardado no aparelho e entra no backup completo.']]},
+  ajustes: {t:'Ajustes', i:'Aparência, regras, importação e a segurança dos seus dados.', it:[
+    ['Aparência', 'Os 4 temas (recursos hídricos, ambiental, saneamento e solos) e o modo claro ou escuro.'],
+    ['Regras da universidade', 'As regras do REG que o app aplica. Só mude se a coordenação orientar.'],
+    ['Pré-requisitos', 'Escolha entre a planilha da matriz e o PPC 2023 nas disciplinas em que os dois discordam.'],
+    ['Semestres atípicos', 'Semestres com regras flexibilizadas por resolução, que não contam para a observação.'],
+    ['Notificações', 'Lembretes dos prazos no celular.'],
+    ['Orientador acadêmico', 'Conecte-se ao seu orientador por link ou QR: ele acompanha seu andamento e pode sugerir um plano.'],
+    ['Importar do SIGAA', 'Histórico e calendário acadêmico em PDF, lidos no próprio aparelho.'],
+    ['Backup', 'Salve uma cópia dos seus dados para não perder nada ao trocar de celular.'],
+    ['Privacidade e diagnóstico', 'A política de privacidade e um texto para mandar ao suporte se algo der errado.']]},
+  horario: {t:'Grade horária', i:'Sua semana montada com as turmas ofertadas.', it:[
+    ['Importar oferta', 'Importe os PDFs de oferta do SIGAA. Se alguém da turma já compartilhou, dá para usar a oferta compartilhada.'],
+    ['Montar a semana', 'Escolha as turmas e veja os choques de horário. O “montar sozinho” sugere uma combinação.'],
+    ['Compartilhar', 'Compartilhe a oferta com a turma para ninguém precisar importar de novo.']]},
+  sim: {t:'Simulador de formatura', i:'Quando você se forma e o que pode atrasar.', it:[
+    ['Formatura prevista', 'Calculada com a carga máxima por semestre que você define.'],
+    ['Opções', 'Supor aprovação no que está cursando, pedir oferta especial quando for formando e o prazo máximo de conclusão.'],
+    ['E se eu reprovar…?', 'Escolha uma disciplina e veja quanto a formatura atrasa.'],
+    ['Semestre a semestre', 'O plano até a formatura. Crítica = se atrasar, a formatura atrasa. Dá para gerar em PDF.']]}
+};
+const TOUR = ['inicio','plano','grade','optativas','horas','ajustes'];
+const viewNow = () => VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+const helpList = h => `<dl class="hlpL">${h.it.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+function openHelp(k){
+  const h = HELP[k] || HELP.inicio; openC = null; openF = {kind:'help'};
+  $('#shB').innerHTML = `<button class="shx" data-close aria-label="Fechar">×</button><div class="kick">Como funciona esta aba</div><h3 id="shT">${esc(h.t)}</h3>
+    <p class="hlpI">${esc(h.i)}</p>${helpList(h)}
+    <div class="two" style="margin-top:14px"><button class="btn" data-tour="0" style="margin:0">Ver tutorial completo</button><button class="btn pri" data-close style="margin:0">Entendi</button></div>`;
+  $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
+}
+let tourI = -1, tourK = null;
+function tourShow(i){
+  tourI = i; let el = $('#tour');
+  if (!el){ el = document.createElement('div'); el.id = 'tour'; el.className = 'tour'; el.setAttribute('role','dialog'); el.setAttribute('aria-labelledby','tourT'); document.body.appendChild(el); }
+  const N = TOUR.length + 1;
+  if (i === 0){ tourK = location.hash;
+    el.innerHTML = `<div class="kick">Tutorial · 1 de ${N}</div><h3 id="tourT" tabindex="-1">Bem-vindo ao Minha Grade</h3>
+      <p class="hlpI">Um passeio rápido pelas ${TOUR.length} abas lá de baixo, mostrando para que serve cada parte. Depois, o <b>?</b> ao lado da busca explica a aba em que você estiver.</p>
+      <div class="tourB"><button class="btn" data-tourx>Pular</button><button class="btn pri" data-tourgo="1">Começar</button></div>`;
+  } else {
+    const k = TOUR[i-1], h = HELP[k], last = i === N-1;
+    tourK = '#'+k; location.hash = k; route(); const mn = $('main'); window.scrollTo({top: k === 'inicio' || !mn ? 0 : Math.max(0, mn.offsetTop - 70)});
+    el.innerHTML = `<div class="kick">Tutorial · ${i+1} de ${N}</div><h3 id="tourT" tabindex="-1">${esc(h.t)}</h3><p class="hlpI">${esc(h.i)}</p>${helpList(h)}
+      ${last ? '<p class="hlpI" style="margin-top:10px">Pronto! Sempre que precisar, toque no <b>?</b> ao lado da busca.</p>' : ''}
+      <div class="tourB"><button class="btn" data-tourx>${last ? 'Fechar' : 'Pular'}</button><button class="btn" data-tourgo="${i-1}">Voltar</button><button class="btn pri" data-tourgo="${last ? 'fim' : i+1}">${last ? 'Concluir' : 'Próximo'}</button></div>`;
+  }
+  el.hidden = false; el.scrollTop = 0; document.body.classList.add('touring');
+  const t = $('#tourT'); if (t) t.focus({preventScroll:true});
+}
+function tourEnd(home = true){
+  const el = $('#tour'); if (el) el.hidden = true; tourI = -1; tourK = null; document.body.classList.remove('touring');
+  if (S.cfg.tut !== 'ok'){ S.cfg.tut = 'ok'; commit(); }
+  if (home){ location.hash = 'inicio'; route(); window.scrollTo({top: 0}); }
+}
+/* a pessoa saiu navegando por conta própria (abas lá de baixo): o tutorial sai da frente */
+window.addEventListener('hashchange', ()=>{ if (tourI >= 0 && location.hash !== tourK) tourEnd(false); });
+document.addEventListener('click', e=>{
+  if (e.target.closest('#hlp')){ openHelp(viewNow()); return; }
+  const t0 = e.target.closest('[data-tour]'); if (t0){ closeSheet(); tourShow(0); return; }
+  const g = e.target.closest('[data-tourgo]'); if (g){ g.dataset.tourgo === 'fim' ? tourEnd() : tourShow(+g.dataset.tourgo); return; }
+  if (e.target.closest('[data-tourx]')) tourEnd();
+});
+document.addEventListener('keydown', e=>{ if (e.key === 'Escape' && tourI >= 0) tourEnd(); });
+if (PRIMEIRA) setTimeout(()=>tourShow(0), 500);
 
 /* ---------- busca ---------- */
 const q = $('#q');
