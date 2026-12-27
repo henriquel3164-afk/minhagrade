@@ -565,7 +565,7 @@ const TD = D.filter(d=>d.cat!=='est').reduce((a,d)=>a+d.ch,0); /* CH de discipli
 const byPri = (a,b)=> b.ab-a.ab || b.dp-a.dp || a.s-b.s;
 const now = new Date(); const PER = now.getFullYear()+'.'+(now.getMonth()<6?1:2);
 const $ = s => document.querySelector(s);
-const APPV = window.MG_BUILD==="pwa" ? "2.9.12" : "1.9.12";
+const APPV = window.MG_BUILD==="pwa" ? "2.9.13" : "1.9.13";
 function logErr(msg){ try { const L = JSON.parse(localStorage.getItem('grade-err')||'[]'); L.push(new Date().toLocaleString('pt-BR') + ' — ' + String(msg).slice(0,300)); localStorage.setItem('grade-err', JSON.stringify(L.slice(-8))); } catch(e){} }
 window.addEventListener('error', e=>logErr((e.message||'erro') + (e.lineno ? ' (linha '+e.lineno+')' : '')));
 window.addEventListener('unhandledrejection', e=>logErr('promessa: ' + (e.reason && e.reason.message || e.reason)));
@@ -1203,6 +1203,8 @@ document.addEventListener('change', async e=>{
     logErr('importar: ' + (err && err.message || err));
     impBusy('Não consegui ler o PDF', 'Ele pode estar protegido por senha ou ser uma imagem escaneada.', err && err.message || String(err)); return;
   }
+  const allT = lines.map(l=>l.t).join('\n');
+  if (/Turmas Encontradas|Consulta geral de turmas|Atestado de Matr[íi]cula/i.test(allT)){ closeSheet(); impOferta([f], /Atestado de Matr/i.test(allT) ? 'atestado de matrícula' : 'consulta de turmas do SIGAA'); return; }
   if (kind==='hist') { const ph = parseHistorico(lines); if (!ph.rows.length){ impBusy('Nenhuma disciplina encontrada', ph.info.sigaa ? 'Não encontrei disciplinas nesse histórico.' : 'Esse PDF não parece ser um histórico do SIGAA.', `${lines.length} linhas de texto lidas`); return; } previewHist(ph); }
   else { const pc = parseCalendario(lines); if (!pc.evs.length){ impBusy('Nenhuma data encontrada', 'Não encontrei datas nesse calendário.', `${lines.length} linhas de texto lidas`); return; } previewCal(pc); }
 });
@@ -2261,6 +2263,12 @@ function parseOferta(lines){
         loc, mat: mc ? +mc[1] : null, cap: mc ? +mc[2] : null});
     }
   }
+  if (!out.unid){   /* consulta sem "Unidade" escolhida: deduz o centro pelo prefixo dos códigos */
+    const cnt = {}; for (const c of Object.keys(out.comps)){ const k = c.slice(0,3); cnt[k] = (cnt[k]||0) + 1; }
+    const tot = Object.values(cnt).reduce((a,b)=>a+b,0), top = Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+    const CENTRO = {CET:'CCET - Barreiras', CHU:'CEHU - Barreiras', CBS:'CCBS - Barreiras'};
+    if (top && CENTRO[top[0]] && top[1] >= tot * 0.8) out.unid = CENTRO[top[0]];
+  }
   return out;
 }
 function parseAtestado(lines){
@@ -2399,9 +2407,13 @@ function openHorMan(code){
     <button class="btn pri" id="hmGo" style="width:100%;margin-top:12px">Adicionar à semana</button>`;
   $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
 }
-document.addEventListener('change', async e=>{
+document.addEventListener('change', e=>{
   const inp = e.target.closest('[data-imp="hor"]'); if (!inp) return;
   const files = [...(inp.files||[])]; inp.value = ''; if (!files.length){ toast('Nenhum arquivo foi recebido. Tente escolher de novo.'); return; }
+  impOferta(files);
+});
+/* 1.9.13: também chamada pelo botão de histórico/calendário quando o PDF é a consulta de turmas ou o atestado */
+async function impOferta(files, via){
   impBusy('Lendo a oferta…', 'Abrindo o arquivo…');
   const res = [], before = JSON.stringify(S); let replaced = false; ofPend = [];
   for (let i = 0; i < files.length; i++){
@@ -2415,7 +2427,8 @@ document.addEventListener('change', async e=>{
       if (/Atestado de Matr[íi]cula/i.test(all)){ const a = parseAtestado(lines); if (!a.t.length){ res.push({f: f.name, err: 'atestado sem turmas'}); continue; } const r = horMergeAtestado(a); replaced = replaced || !!r.before; res.push({f: f.name, u: 'Atestado de matrícula', txt: `${r.n} turma${r.n>1?'s':''} na sua semana`}); }
       else if (/Turmas Encontradas|Consulta geral de turmas/i.test(all)){ const o = parseOferta(lines); if (!Object.keys(o.comps).length){ res.push({f: f.name, err: 'nenhuma turma encontrada'}); continue; } const shp = ofPayload(o); if (shp){ ofPend = ofPend.filter(p=>p.unid!==shp.unid); ofPend.push(shp); } const r = horMergeOferta(o); replaced = replaced || !!r.before;
         res.push({f: f.name, u: o.unid || 'Oferta', txt: `${r.all}${o.total && o.total!==r.all ? ' de '+o.total : ''} turmas lidas · ${r.nc} disciplina${r.nc===1?'':'s'} do seu curso`}); }
-      else res.push({f: f.name, err: 'não parece a consulta de turmas nem o atestado do SIGAA'});
+      else if (files.length === 1 && parseHistorico(lines).rows.length){ closeSheet(); previewHist(parseHistorico(lines)); toast('Esse PDF é o seu histórico: abri a importação do histórico.'); return; }
+      else res.push({f: f.name, err: 'não parece a consulta de turmas nem o atestado do SIGAA. Na consulta de turmas do SIGAA, busque as turmas e salve a página de resultados em PDF.'});
     } catch(err){ logErr('oferta: '+(err && err.message || err)); res.push({f: f.name, err: err && err.message || String(err)}); }
   }
   closeSheet();
@@ -2423,13 +2436,14 @@ document.addEventListener('change', async e=>{
   openF = {kind:'imp'}; openC = null; fPend = [];
   $('#shB').innerHTML = `<button class="shx" data-close aria-label="Fechar">×</button><div class="kick">Grade horária</div><h3 id="shT">Importação concluída</h3>
     ${res.map(r=>r.err ? `<div class="box hot"><b>${esc(r.f)}</b>: ${esc(r.err)}</div>` : `<div class="box info"><b>${esc(r.u)}</b>: ${esc(r.txt)}</div>`).join('')}
+    ${via ? `<p class="hint">Esse PDF é a ${via}, então foi lido na Grade horária.</p>` : ''}
     ${replaced ? `<p class="hint">A oferta anterior era de outro semestre e foi substituída.</p>` : ''}
     <p class="hint">Faltou algum centro? Importe o PDF dele também: o app junta com o que já está aqui.</p>
     ${ofPend.length && ORI_ON ? `<div class="box info ofsh"><b>Ajude a turma</b>: compartilhe esta oferta para os colegas não precisarem importar o PDF. Vai só a tabela de turmas (${ofPend.map(p=>esc(p.unid)).join(', ')}); nada sobre você.<button class="btn" data-ofshare style="width:100%;margin-top:8px">Compartilhar com a turma</button></div>` : ''}
     <button class="btn pri" data-close style="width:100%;margin-top:6px">Ver a semana</button>`;
   $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
   if (replaced) toast('A oferta anterior foi substituída.', before);
-});
+}
 document.addEventListener('click', e=>{
   const t = e.target;
   const pk = t.closest('[data-hpick]'); if (pk){ horPrev = null; const [c, tu] = pk.dataset.hpick.split('|'); const H = S.hor; if (H.sel[c]===tu) delete H.sel[c]; else H.sel[c] = tu; commit(); return; }
@@ -2664,7 +2678,7 @@ document.addEventListener('click', e=>{
   if (t.closest('[data-anot]')){ S.hor.sel = JSON.parse(horPrev.before); horPrev = null; renderHor(); return; }
 });
 
-const UPD_APP = 'aluno', UPD_NOVAS = ["Novo botão ? ao lado da busca: explica para que serve cada parte da aba em que você está.", "Tutorial completo das 6 abas: abra pelo ? e toque em \"Ver tutorial completo\". Quem instala o app pela primeira vez já começa por ele.", "Para calouros, o 1º semestre continua vindo marcado como cursando, com um cartão para conferir."];
+const UPD_APP = 'aluno', UPD_NOVAS = ["Correção: a consulta de turmas do SIGAA agora é lida por qualquer botão de importar PDF. Se entrar pelo botão do histórico, o app reconhece e leva para a Grade horária.", "No Android, PDFs com extensão .PDF maiúscula ou recebidos por outros apps voltam a aparecer na hora de escolher o arquivo.", "Consultas de turmas feitas sem escolher o centro agora são identificadas pelo código das disciplinas (CCET, CEHU ou CCBS)."];
 /* ---------- aviso de versão nova (igual nos dois apps) ----------
    Lê MG_LINK + 'versao.json' no máximo a cada 20 h, só com internet, sem enviar nada sobre a pessoa.
    UPD_APP: 'aluno' | 'orientador'. UPD_NOVAS: novidades desta versão (embutidas no build).
