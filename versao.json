@@ -1,12 +1,12 @@
 {
  "aluno": {
-  "android": "1.9.12",
-  "ios": "2.9.12",
+  "android": "1.9.13",
+  "ios": "2.9.13",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Novo botão ? ao lado da busca: explica para que serve cada parte da aba em que você está.",
-   "Tutorial completo das 6 abas: abra pelo ? e toque em \"Ver tutorial completo\". Quem instala o app pela primeira vez já começa por ele.",
-   "Para calouros, o 1º semestre continua vindo marcado como cursando, com um cartão para conferir."
+   "Correção: a consulta de turmas do SIGAA agora é lida por qualquer botão de importar PDF. Se entrar pelo botão do histórico, o app reconhece e leva para a Grade horária.",
+   "No Android, PDFs com extensão .PDF maiúscula ou recebidos por outros apps voltam a aparecer na hora de escolher o arquivo.",
+   "Consultas de turmas feitas sem escolher o centro agora são identificadas pelo código das disciplinas (CCET, CEHU ou CCBS)."
   ]
  },
  "orientador": {
