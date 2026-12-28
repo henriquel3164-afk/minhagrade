@@ -1,21 +1,22 @@
 {
  "aluno": {
-  "android": "1.9.13",
-  "ios": "2.9.13",
+  "android": "1.9.14",
+  "ios": "2.9.14",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Correção: a consulta de turmas do SIGAA agora é lida por qualquer botão de importar PDF. Se entrar pelo botão do histórico, o app reconhece e leva para a Grade horária.",
-   "No Android, PDFs com extensão .PDF maiúscula ou recebidos por outros apps voltam a aparecer na hora de escolher o arquivo.",
-   "Consultas de turmas feitas sem escolher o centro agora são identificadas pelo código das disciplinas (CCET, CEHU ou CCBS)."
+   "Agora é Minha Grade UFOB: além da Sanitária e Ambiental, o app tem BI em Ciência e Tecnologia e Engenharia Civil (piloto). Quem já usa continua na ESA, com tudo como estava.",
+   "Em Ajustes > Curso dá para ver o seu curso e trocar de curso. O que você marcou fica guardado no aparelho e volta se você trocar de novo.",
+   "Cada curso tem seus próprios temas: Estruturas, Estradas, Pontes e Geotecnia na Civil; Física, Computação, Matemática e Inovação no BI em C&T.",
+   "Grade horária no Android: o seletor de arquivo agora abre um PDF por vez (alguns celulares travavam com vários). Para juntar centros, importe um PDF e depois o outro."
   ]
  },
  "orientador": {
-  "android": "1.6",
-  "ios": "1.6",
+  "android": "1.7",
+  "ios": "1.7",
   "apk": "orientador/MinhaGradeOrientador.apk",
   "novidades": [
-   "Optativas com os códigos oficiais da lista do colegiado (out/2026) e 8 optativas novas.",
-   "Alunos em versão antiga continuam aparecendo com o nome certo das optativas."
+   "Orientandos de outros cursos (BI em C&T e Engenharia Civil) aparecem com a matriz do curso deles.",
+   "O nome do curso e a matriz aparecem no topo da ficha de cada orientando."
   ]
  }
 }
