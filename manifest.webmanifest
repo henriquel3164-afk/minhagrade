@@ -1,7 +1,7 @@
 {
- "name": "Minha Grade ESA",
+ "name": "Minha Grade UFOB",
  "short_name": "Minha Grade",
- "description": "Grade, pré-requisitos, horas e formatura · Eng. Sanitária e Ambiental (UFOB)",
+ "description": "Grade, pré-requisitos, horas e formatura · cursos da UFOB",
  "id": "./",
  "start_url": "./",
  "scope": "./",
@@ -10,7 +10,7 @@
  "lang": "pt-BR",
  "background_color": "#083d52",
  "theme_color": "#083d52",
- "version": "2.9.13",
+ "version": "2.9.14",
  "icons": [
   {
    "src": "icon-192.png",
