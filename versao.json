@@ -1,22 +1,20 @@
 {
  "aluno": {
-  "android": "1.9.14",
-  "ios": "2.9.14",
+  "android": "1.9.15",
+  "ios": "2.9.15",
   "apk": "MinhaGrade.apk",
   "novidades": [
-   "Agora é Minha Grade UFOB: além da Sanitária e Ambiental, o app tem BI em Ciência e Tecnologia e Engenharia Civil (piloto). Quem já usa continua na ESA, com tudo como estava.",
-   "Em Ajustes > Curso dá para ver o seu curso e trocar de curso. O que você marcou fica guardado no aparelho e volta se você trocar de novo.",
-   "Cada curso tem seus próprios temas: Estruturas, Estradas, Pontes e Geotecnia na Civil; Física, Computação, Matemática e Inovação no BI em C&T.",
-   "Grade horária no Android: o seletor de arquivo agora abre um PDF por vez (alguns celulares travavam com vários). Para juntar centros, importe um PDF e depois o outro."
+   "Engenharia Civil 2023.1: pré-requisitos, núcleos e semestre das optativas agora seguem o fluxograma oficial do curso (Optativa I no 7º, II no 9º e III no 10º). O estágio segue o regulamento.",
+   "Engenharia Civil: o histórico do SIGAA com códigos antigos (ex.: CET0172, CET0201, CET0315) é reconhecido e convertido para os códigos atuais.",
+   "BI em C&T: Pesquisa e Desenvolvimento I e II aparecem como núcleo específico, como no fluxograma."
   ]
  },
  "orientador": {
-  "android": "1.7",
-  "ios": "1.7",
+  "android": "1.8",
+  "ios": "1.8",
   "apk": "orientador/MinhaGradeOrientador.apk",
   "novidades": [
-   "Orientandos de outros cursos (BI em C&T e Engenharia Civil) aparecem com a matriz do curso deles.",
-   "O nome do curso e a matriz aparecem no topo da ficha de cada orientando."
+   "Matrizes da Engenharia Civil 2023.1 e do BI em C&T atualizadas pelos fluxogramas oficiais dos cursos."
   ]
  }
 }
